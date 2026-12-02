@@ -985,6 +985,15 @@
     "add_free": "free · Add",
     "add_free_many": "{{ menge }} × free · Add"
   },
+  "etikett_galerie": {
+    "eyebrow": "Up close",
+    "heading": "The label in the pot",
+    "lead": "The same name from four angles: lying across the lava rock, up close, and from the side. The engraving is light on matte black.",
+    "image_alt_1": "A black plant label lies across the lava rock in a dark pot. It carries the logo, ANTHURIUM and RED VEIN DARK PHOENIX.",
+    "image_alt_2": "Close-up of the label on the rim of the pot: the light logo and the text ANTHURIUM, RED VEIN DARK PHOENIX on matte black.",
+    "image_alt_3": "The black label stands slightly tilted in the lava rock. The logo and the name are engraved lengthwise.",
+    "image_alt_4": "The tip of the label sticks out over the rim of the pot, with lava rock below. The name ANTHURIUM RED VEIN DARK PHOENIX is partly cropped."
+  },
   "etikett_kopf": {
     "eyebrow": "Plant label",
     "heading": "Your label",

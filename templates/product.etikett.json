@@ -111,10 +111,15 @@
     "kopf": {
       "type": "etikett-kopf",
       "settings": {}
+    },
+    "galerie": {
+      "type": "etikett-galerie",
+      "settings": {}
     }
   },
   "order": [
     "kopf",
-    "main"
+    "main",
+    "galerie"
   ]
 }

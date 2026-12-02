@@ -985,6 +985,15 @@
     "add_free": "gratis · Hinzufügen",
     "add_free_many": "{{ menge }} × gratis · Hinzufügen"
   },
+  "etikett_galerie": {
+    "eyebrow": "Aus der Nähe",
+    "heading": "Das Etikett im Topf",
+    "lead": "Derselbe Name aus vier Blickwinkeln: quer auf dem Lavagestein, von nahem und von der Seite. Die Gravur ist hell auf mattem Schwarz.",
+    "image_alt_1": "Ein schwarzes Pflanzenetikett liegt quer auf dem Lavagestein in einem dunklen Topf. Darauf stehen das Logo, ANTHURIUM und RED VEIN DARK PHOENIX.",
+    "image_alt_2": "Nahaufnahme des Etiketts auf dem Topfrand: das helle Logo und die Schrift ANTHURIUM, RED VEIN DARK PHOENIX auf mattem Schwarz.",
+    "image_alt_3": "Das schwarze Etikett steht leicht schräg im Lavagestein. Das Logo und der Name sind längs graviert.",
+    "image_alt_4": "Die Spitze des Etiketts ragt über den Topfrand, darunter das Lavagestein. Vom Namen ist ANTHURIUM RED VEIN DARK PHOENIX angeschnitten zu sehen."
+  },
   "etikett_kopf": {
     "eyebrow": "Pflanzenetikett",
     "heading": "Dein Etikett",

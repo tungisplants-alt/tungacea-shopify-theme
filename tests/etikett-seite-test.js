@@ -50,6 +50,11 @@ function pruefe(name, ok, info) { n++; if (!ok) { fehler++; console.log('FEHLER 
     pruefe('['+loc+'] Kopf: Knopf zum Konfigurator und vier Fakten', kopf.includes('href="#etikett-konfigurator"') && (kopf.match(/etikett-kopf__fakt"/g) || []).length === 4);
     const eigen = await engine.renderFile('etikett-kopf', { section: { id: 's1', settings: { heading: 'Eigene Zeile', bild: { src: '/mein.jpg', alt: 'Mein Bild' }, color_scheme: 'scheme-1' } } });
     pruefe('[' + loc + '] Eigener Text und Bild ersetzen die Standardwerte', eigen.includes('Eigene Zeile') && eigen.includes('/mein.jpg') && !eigen.includes('etikett-foto.jpg'));
+    const galerie = await engine.renderFile('etikett-galerie', { section: { id: 's2', settings: { padding_top: 36, padding_bottom: 52, color_scheme: 'scheme-1' } } });
+    pruefe('[' + loc + '] Galerie: vier Fotos mit Alt-Text, ohne <h1>', (galerie.match(/etikett-galerie-[1-4]\.jpg/g) || []).length === 4 && (galerie.match(/alt="[^"]{20,}"/g) || []).length === 4 && !/<h1/.test(galerie) && !galerie.includes('translation missing'));
+    pruefe('[' + loc + '] Galerie: Text uebersetzt', loc === 'de' ? galerie.includes('Das Etikett im Topf') : galerie.includes('The label in the pot'));
+    const galerieEigen = await engine.renderFile('etikett-galerie', { section: { id: 's2', settings: { bild_2: { src: '/eigen.jpg', alt: 'Eigenes Foto' }, color_scheme: 'scheme-1' } } });
+    pruefe('[' + loc + '] Galerie: eigenes Foto ersetzt nur das eine Standardfoto', galerieEigen.includes('/eigen.jpg') && !galerieEigen.includes('etikett-galerie-2.jpg') && galerieEigen.includes('etikett-galerie-1.jpg'));
     const ablauf = await engine.renderFile('etikett-ablauf', { block: { shopify_attributes: '' }, logo_ab: 36 });
     pruefe('[' + loc + '] Ablauf: fuenf Zeilen, aufgeklappt', (ablauf.match(/etikett-fakten__zeile/g) || []).length === 5 && /<details[^>]* open/.test(ablauf));
     pruefe('[' + loc + '] Ablauf: Mindestmenge 36 kommt vor', ablauf.includes('36') && !ablauf.includes('{{'));

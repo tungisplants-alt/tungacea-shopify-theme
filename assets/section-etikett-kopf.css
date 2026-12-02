@@ -112,9 +112,9 @@
   display: block;
   width: 100%;
   height: auto;
-  max-height: 46rem;
+  max-height: 60rem;
   object-fit: cover;
-  object-position: 50% 30%;
+  object-position: 50% 100%;
 }
 
 @media screen and (min-width: 750px) {
@@ -125,7 +125,7 @@
   }
 
   .etikett-kopf__foto img {
-    max-height: 52rem;
+    max-height: 62rem;
   }
 
   .etikett-kopf__fakten {

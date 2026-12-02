@@ -1,0 +1,69 @@
+/*
+ * Galerie der Etikett-Seite (sections/etikett-galerie.liquid): vier Fotos des
+ * Etiketts im Topf. Am Handy zwei mal zwei, ab Desktop vier nebeneinander.
+ * Rahmen wie beim Foto im Kopf (--tg-* aus tungacea.css).
+ */
+.etikett-galerie__kopf {
+  margin: 0 0 2.4rem;
+}
+
+.etikett-galerie__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 1.2rem;
+  margin: 0 0 1.2rem;
+  font-size: 1.2rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(236, 226, 204, 0.78);
+}
+
+.etikett-galerie__eyebrow::before {
+  content: '';
+  width: 2.4rem;
+  height: 1px;
+  background: rgb(var(--tungacea-accent-bright, 177, 61, 76));
+}
+
+.etikett-galerie__heading {
+  margin: 0;
+  font-weight: 400;
+  font-size: clamp(2.6rem, 6vw, 4rem);
+  line-height: 1.15;
+}
+
+.etikett-galerie__lead {
+  margin: 1rem 0 0;
+  max-width: 52rem;
+  font-size: 1.5rem;
+  line-height: 1.6;
+  color: rgba(236, 226, 204, 0.86);
+}
+
+.etikett-galerie__liste {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.etikett-galerie__bild {
+  margin: 0;
+  background: var(--tg-flaeche, #0b0b0d);
+  border: 1px solid var(--tg-rand, rgba(236, 226, 204, 0.08));
+}
+
+.etikett-galerie__bild img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+@media screen and (min-width: 990px) {
+  .etikett-galerie__liste {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1.6rem;
+  }
+}

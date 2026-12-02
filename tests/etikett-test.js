@@ -74,7 +74,7 @@ const faelle = [
   { name: 'Samen-Produkt: Knopf nimmt die Variante "Samen" des Etiketts', product: pflanze(1500, 'Gekeimter Samen aus dieser Kreuzung', ['2x', '4x']), block: block({ produkt: Object.assign(zusatz(250, true), { variants: [{ id: 55667788, option1: 'Pflanze', price: 250, available: true }, { id: 55667799, option1: 'Samen', price: 250, available: true }] }) }), erwartet: ['data-variante="55667799"'], verboten: ['data-variante="55667788"'] },
   { name: 'Pflanze: Knopf nimmt die Variante "Pflanze"', product: pflanze(5000, 'Dieses Exemplar'), block: block({ produkt: Object.assign(zusatz(250, true), { variants: [{ id: 55667788, option1: 'Pflanze', price: 250, available: true }, { id: 55667799, option1: 'Samen', price: 250, available: true }] }) }), erwartet: ['data-variante="55667788"'] },
   { name: 'Mit Bild: es wird gerendert', product: pflanze(15000, 'Dieses Exemplar'), block: block({ bild: { src: '/etikett.jpg', alt: 'Etikett' } }), erwartet: ['etikett__bild', '<img'], verboten: ['etikett__vorschau'] },
-  { name: 'Ohne Bild: kein Bildbereich', product: pflanze(15000, 'Dieses Exemplar'), block: block(), erwartet: ['etikett__vorschau', 'etikett-foto.jpg'], verboten: ['etikett__bild'] },
+  { name: 'Ohne Bild: kein Bildbereich', product: pflanze(15000, 'Dieses Exemplar'), block: block(), erwartet: ['etikett__vorschau', 'etikett-foto-klein.jpg'], verboten: ['etikett__bild'] },
 ];
 
 (async () => {

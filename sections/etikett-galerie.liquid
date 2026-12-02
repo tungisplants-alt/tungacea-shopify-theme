@@ -1,0 +1,97 @@
+{% comment %}
+  Tungacea — Galerie auf der Etikett-Seite (Zusatzprodukt "Archiv-Etikett").
+
+  Vier Fotos desselben Etiketts im Topf mit Lavagestein: quer, von nahem, von
+  der Seite und die Spitze. Die Bilder liegen als Dateien im Theme
+  (assets/etikett-galerie-1 bis 4.jpg), die Texte stehen in den Sprachdateien
+  (etikett_galerie.*). Ein eigenes Foto im Theme-Editor ersetzt das jeweilige
+  Standardfoto. Leere Bilder gibt es nicht: ohne eigenes Foto steht das
+  mitgelieferte.
+{% endcomment %}
+{{ 'section-etikett-galerie.css' | asset_url | stylesheet_tag }}
+
+{%- style -%}
+  .section-{{ section.id }}-padding {
+    padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
+    padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
+  }
+
+  @media screen and (min-width: 750px) {
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+{%- endstyle -%}
+
+{%- liquid
+  assign eyebrow = section.settings.eyebrow | default: '' | strip | escape
+  if eyebrow == blank
+    assign eyebrow = 'etikett_galerie.eyebrow' | t
+  endif
+  assign heading = section.settings.heading | default: '' | strip | escape
+  if heading == blank
+    assign heading = 'etikett_galerie.heading' | t
+  endif
+  assign lead = section.settings.lead | default: '' | strip | escape
+  if lead == blank
+    assign lead = 'etikett_galerie.lead' | t
+  endif
+-%}
+<div class="etikett-galerie color-{{ section.settings.color_scheme }} gradient section-{{ section.id }}-padding" data-testid="etikett-galerie">
+  <div class="page-width">
+    <header class="etikett-galerie__kopf">
+      <p class="etikett-galerie__eyebrow">{{ eyebrow }}</p>
+      <h2 class="etikett-galerie__heading">{{ heading }}</h2>
+      <p class="etikett-galerie__lead">{{ lead }}</p>
+    </header>
+    <ul class="etikett-galerie__liste">
+      {%- for k in (1..4) -%}
+        {%- liquid
+          assign bild_key = 'bild_' | append: k
+          assign eigenes = section.settings[bild_key]
+          assign alt_key = 'etikett_galerie.image_alt_' | append: k
+          assign datei = 'etikett-galerie-' | append: k | append: '.jpg'
+        -%}
+        <li class="etikett-galerie__bild">
+          {%- if eigenes != blank -%}
+            {{
+              eigenes
+              | image_url: width: 720
+              | image_tag: widths: '360, 540, 720', sizes: '(min-width: 990px) 22vw, 46vw', alt: eigenes.alt, loading: 'lazy'
+            }}
+          {%- else -%}
+            <img
+              src="{{ datei | asset_url }}"
+              width="720"
+              height="1200"
+              alt="{{ alt_key | t | escape }}"
+              loading="lazy"
+            >
+          {%- endif -%}
+        </li>
+      {%- endfor -%}
+    </ul>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Etikett-Galerie",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Kleine Zeile", "info": "Leer lassen: Dann wird übersetzt." },
+    { "type": "textarea", "id": "heading", "label": "Überschrift", "info": "Leer lassen: Dann wird übersetzt." },
+    { "type": "textarea", "id": "lead", "label": "Satz darunter", "info": "Leer lassen: Dann wird übersetzt." },
+    { "type": "image_picker", "id": "bild_1", "label": "Foto 1", "info": "Leer lassen: Das mitgelieferte Foto." },
+    { "type": "image_picker", "id": "bild_2", "label": "Foto 2", "info": "Leer lassen: Das mitgelieferte Foto." },
+    { "type": "image_picker", "id": "bild_3", "label": "Foto 3", "info": "Leer lassen: Das mitgelieferte Foto." },
+    { "type": "image_picker", "id": "bild_4", "label": "Foto 4", "info": "Leer lassen: Das mitgelieferte Foto." },
+    { "type": "color_scheme", "id": "color_scheme", "label": "Farbschema", "default": "scheme-1" },
+    { "type": "range", "id": "padding_top", "min": 0, "max": 100, "step": 4, "unit": "px", "label": "Abstand oben", "default": 36 },
+    { "type": "range", "id": "padding_bottom", "min": 0, "max": 100, "step": 4, "unit": "px", "label": "Abstand unten", "default": 52 }
+  ],
+  "presets": [{ "name": "Etikett-Galerie" }]
+}
+{% endschema %}
