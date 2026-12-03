@@ -274,17 +274,17 @@ function wurzelCss() {
     '--font-body-family:Jost,"Helvetica Neue",Arial,sans-serif;--font-body-style:normal;--font-body-weight:400;--font-body-weight-bold:700;' +
     '--font-heading-family:Cormorant,Georgia,"Times New Roman",serif;--font-heading-style:normal;--font-heading-weight:400;' +
     '--font-body-scale:' + (s.body_scale / 100) + ';--font-heading-scale:' + (s.heading_scale / s.body_scale) + ';' +
-    '--media-padding:0px;--media-border-opacity:0;--media-border-width:0px;--media-radius:0px;--media-shadow-opacity:0;--media-shadow-visible:0;' +
+    '--media-padding:0px;--media-border-opacity:0;--media-border-width:0px;--media-radius:' + SETTINGS.media_radius + 'px;--media-shadow-opacity:0;--media-shadow-visible:0;' +
     '--page-width:' + (s.page_width / 10) + 'rem;--page-width-margin:0rem;' +
-    '--product-card-image-padding:0rem;--product-card-corner-radius:0rem;--product-card-text-alignment:left;--product-card-border-width:0rem;--product-card-border-opacity:.1;--product-card-shadow-opacity:0;--product-card-shadow-visible:0;--product-card-shadow-horizontal-offset:0rem;--product-card-shadow-vertical-offset:.4rem;--product-card-shadow-blur-radius:.5rem;' +
-    '--collection-card-image-padding:0rem;--collection-card-corner-radius:0rem;--collection-card-text-alignment:left;--collection-card-border-width:0rem;--collection-card-border-opacity:.1;--collection-card-shadow-opacity:0;--collection-card-shadow-visible:0;--collection-card-shadow-horizontal-offset:0rem;--collection-card-shadow-vertical-offset:.4rem;--collection-card-shadow-blur-radius:.5rem;' +
-    '--badge-corner-radius:0rem;--popup-border-width:1px;--popup-border-opacity:.1;--popup-corner-radius:0px;--popup-shadow-opacity:.05;--popup-shadow-horizontal-offset:0px;--popup-shadow-vertical-offset:4px;--popup-shadow-blur-radius:5px;' +
+    '--product-card-image-padding:0rem;--product-card-corner-radius:' + (SETTINGS.card_corner_radius / 10) + 'rem;--product-card-text-alignment:left;--product-card-border-width:0rem;--product-card-border-opacity:.1;--product-card-shadow-opacity:0;--product-card-shadow-visible:0;--product-card-shadow-horizontal-offset:0rem;--product-card-shadow-vertical-offset:.4rem;--product-card-shadow-blur-radius:.5rem;' +
+    '--collection-card-image-padding:0rem;--collection-card-corner-radius:' + (SETTINGS.collection_card_corner_radius / 10) + 'rem;--collection-card-text-alignment:left;--collection-card-border-width:0rem;--collection-card-border-opacity:.1;--collection-card-shadow-opacity:0;--collection-card-shadow-visible:0;--collection-card-shadow-horizontal-offset:0rem;--collection-card-shadow-vertical-offset:.4rem;--collection-card-shadow-blur-radius:.5rem;' +
+    '--badge-corner-radius:' + (SETTINGS.badge_corner_radius / 10) + 'rem;--popup-border-width:1px;--popup-border-opacity:.1;--popup-corner-radius:' + SETTINGS.popup_corner_radius + 'px;--popup-shadow-opacity:.05;--popup-shadow-horizontal-offset:0px;--popup-shadow-vertical-offset:4px;--popup-shadow-blur-radius:5px;' +
     '--drawer-border-width:1px;--drawer-border-opacity:.1;--drawer-shadow-opacity:0;--drawer-shadow-horizontal-offset:0px;--drawer-shadow-vertical-offset:4px;--drawer-shadow-blur-radius:5px;' +
     '--spacing-sections-desktop:0px;--spacing-sections-mobile:0px;--grid-desktop-vertical-spacing:12px;--grid-desktop-horizontal-spacing:12px;--grid-mobile-vertical-spacing:6px;--grid-mobile-horizontal-spacing:6px;' +
-    '--text-boxes-border-opacity:.1;--text-boxes-border-width:0px;--text-boxes-radius:0px;--text-boxes-shadow-opacity:0;--text-boxes-shadow-visible:0;--text-boxes-shadow-horizontal-offset:0px;--text-boxes-shadow-vertical-offset:4px;--text-boxes-shadow-blur-radius:5px;' +
-    '--buttons-radius:0px;--buttons-radius-outset:0px;--buttons-border-width:1px;--buttons-border-opacity:1;--buttons-shadow-opacity:0;--buttons-shadow-visible:0;--buttons-shadow-horizontal-offset:0px;--buttons-shadow-vertical-offset:4px;--buttons-shadow-blur-radius:5px;--buttons-border-offset:0px;' +
-    '--inputs-radius:0px;--inputs-border-width:1px;--inputs-border-opacity:.3;--inputs-shadow-opacity:0;--inputs-shadow-horizontal-offset:0px;--inputs-margin-offset:0px;--inputs-shadow-vertical-offset:4px;--inputs-shadow-blur-radius:5px;--inputs-radius-outset:0px;' +
-    '--variant-pills-radius:0px;--variant-pills-border-width:1px;--variant-pills-border-opacity:.4;--variant-pills-shadow-opacity:0;--variant-pills-shadow-horizontal-offset:0px;--variant-pills-shadow-vertical-offset:4px;--variant-pills-shadow-blur-radius:5px;' +
+    '--text-boxes-border-opacity:.1;--text-boxes-border-width:0px;--text-boxes-radius:' + SETTINGS.text_boxes_radius + 'px;--text-boxes-shadow-opacity:0;--text-boxes-shadow-visible:0;--text-boxes-shadow-horizontal-offset:0px;--text-boxes-shadow-vertical-offset:4px;--text-boxes-shadow-blur-radius:5px;' +
+    '--buttons-radius:' + SETTINGS.buttons_radius + 'px;--buttons-radius-outset:' + (SETTINGS.buttons_radius ? SETTINGS.buttons_radius + 1 : 0) + 'px;--buttons-border-width:1px;--buttons-border-opacity:1;--buttons-shadow-opacity:0;--buttons-shadow-visible:0;--buttons-shadow-horizontal-offset:0px;--buttons-shadow-vertical-offset:4px;--buttons-shadow-blur-radius:5px;--buttons-border-offset:0px;' +
+    '--inputs-radius:' + SETTINGS.inputs_radius + 'px;--inputs-border-width:1px;--inputs-border-opacity:.3;--inputs-shadow-opacity:0;--inputs-shadow-horizontal-offset:0px;--inputs-margin-offset:0px;--inputs-shadow-vertical-offset:4px;--inputs-shadow-blur-radius:5px;--inputs-radius-outset:0px;' +
+    '--variant-pills-radius:' + SETTINGS.variant_pills_radius + 'px;--variant-pills-border-width:1px;--variant-pills-border-opacity:.4;--variant-pills-shadow-opacity:0;--variant-pills-shadow-horizontal-offset:0px;--variant-pills-shadow-vertical-offset:4px;--variant-pills-shadow-blur-radius:5px;' +
     '}\n*,*::before,*::after{box-sizing:inherit}\nhtml{box-sizing:border-box;height:100%;font-size:calc(var(--font-body-scale)*62.5%);scroll-behavior:auto}\n' +
     'body{display:grid;grid-template-rows:auto auto 1fr auto;grid-template-columns:100%;min-height:100%;margin:0;font-size:1.5rem;letter-spacing:.06rem;line-height:calc(1 + .8 / var(--font-body-scale));font-family:var(--font-body-family);font-style:var(--font-body-style);font-weight:var(--font-body-weight)}\n' +
     '@media screen and (min-width:750px){body{font-size:1.6rem}}\n';
@@ -316,8 +316,8 @@ async function baueHtml(optionen) {
   const html = '<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">' +
     '<title>Startseite (lokale Vorschau)</title>' +
     '<style>' + schriftCss() + '\n' + wurzelCss() + schemaCss() + '</style>' +
-    '<link rel="stylesheet" href="/assets/base.css"><link rel="stylesheet" href="/assets/tungacea.css">' +
-    '</head><body class="gradient color-scheme-1">' +
+    '<link rel="stylesheet" href="/assets/base.css"><link rel="stylesheet" href="/assets/tungacea.css"><link rel="stylesheet" href="/assets/tungacea-design.css">' +
+    '</head><body class="gradient template-index color-scheme-1">' +
     '<main id="MainContent" class="content-for-layout focus-none" role="main" tabindex="-1">' +
     alle.map((t) => '<!-- ' + t.nr + ' ' + t.id + ' (' + t.type + ') -->\n' + t.html).join('\n') +
     '</main></body></html>';

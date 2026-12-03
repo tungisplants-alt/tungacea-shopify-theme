@@ -80,26 +80,40 @@
     width: 100%;
   }
 
+  /* Eingabe und Knopf sitzen zusammen in einer Kapsel. */
   #CollectorAccess-{{ section.id }} .collector-access__field {
     display: flex;
-    flex-wrap: wrap;
-    align-items: flex-end;
-    gap: 1.6rem;
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.6rem 0.6rem 0.6rem 2.4rem;
+    border: 0.1rem solid rgba(var(--color-foreground), 0.22);
+    border-radius: 999px;
+    background: rgba(var(--color-foreground), 0.04);
+    transition: border-color 0.3s ease, background-color 0.3s ease, box-shadow 0.3s ease;
+  }
+
+  #CollectorAccess-{{ section.id }} .collector-access__field:hover {
+    border-color: rgba(var(--color-foreground), 0.4);
+  }
+
+  #CollectorAccess-{{ section.id }} .collector-access__field:focus-within {
+    border-color: rgba(var(--tungacea-accent-text, 204, 96, 112), 0.8);
+    background: rgba(var(--color-foreground), 0.06);
+    box-shadow: 0 0 0 0.4rem rgba(var(--tungacea-accent-text, 204, 96, 112), 0.12);
   }
 
   #CollectorAccess-{{ section.id }} .collector-access__input {
-    flex: 1 1 24rem;
+    flex: 1 1 14rem;
     min-width: 0;
     background: transparent;
     border: 0;
-    border-bottom: 0.1rem solid rgba(var(--color-foreground), 0.35);
     color: rgb(var(--color-foreground));
     font-family: var(--font-body-family);
     font-size: 1.6rem;
     line-height: 1.4;
-    padding: 1.1rem 0.2rem;
+    padding: 1rem 0;
     border-radius: 0;
-    transition: border-color 0.2s ease;
     appearance: none;
   }
 
@@ -107,18 +121,9 @@
     color: rgba(var(--color-foreground), 0.5);
   }
 
-  #CollectorAccess-{{ section.id }} .collector-access__input:hover {
-    border-bottom-color: rgba(var(--color-foreground), 0.6);
-  }
-
-  #CollectorAccess-{{ section.id }} .collector-access__input:focus {
-    outline: 0;
-    border-bottom-color: rgb(var(--color-foreground));
-  }
-
+  #CollectorAccess-{{ section.id }} .collector-access__input:focus,
   #CollectorAccess-{{ section.id }} .collector-access__input:focus-visible {
-    outline: 0.2rem solid rgba(var(--color-foreground), 0.6);
-    outline-offset: 0.4rem;
+    outline: 0;
   }
 
   #CollectorAccess-{{ section.id }} .collector-access__submit {
@@ -127,7 +132,7 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    padding: 1.5rem 3rem;
+    padding: 1.5rem 2.8rem;
     font-family: var(--font-body-family);
     font-size: 1.2rem;
     letter-spacing: 0.16em;
@@ -136,7 +141,7 @@
     color: rgb(var(--color-button-text));
     background-color: rgb(var(--color-button));
     border: 0.1rem solid rgb(var(--color-button));
-    border-radius: 0;
+    border-radius: 999px;
     cursor: pointer;
     transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
   }
@@ -213,13 +218,19 @@
       padding-top: 3.2rem;
     }
 
-    #CollectorAccess-{{ section.id }} .collector-access__input,
-    #CollectorAccess-{{ section.id }} .collector-access__submit {
-      width: 100%;
+    #CollectorAccess-{{ section.id }} .collector-access__field {
+      flex-wrap: wrap;
+      border-radius: 2.4rem;
+      padding: 0.6rem;
     }
 
-    #CollectorAccess-{{ section.id }} .collector-access__field {
-      gap: 2rem;
+    #CollectorAccess-{{ section.id }} .collector-access__input {
+      flex-basis: 100%;
+      padding: 1rem 1.6rem;
+    }
+
+    #CollectorAccess-{{ section.id }} .collector-access__submit {
+      width: 100%;
     }
   }
 

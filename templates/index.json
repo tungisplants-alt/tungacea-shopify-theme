@@ -81,8 +81,8 @@
         "quick_add": "none",
         "columns_mobile": "2",
         "swipe_on_mobile": true,
-        "padding_top": 64,
-        "padding_bottom": 52
+        "padding_top": 88,
+        "padding_bottom": 88
       }
     },
     "brand_statement": {
@@ -109,14 +109,14 @@
         "heading"
       ],
       "settings": {
-        "desktop_content_position": "left",
-        "content_alignment": "left",
+        "desktop_content_position": "center",
+        "content_alignment": "center",
         "color_scheme": "scheme-1",
         "full_width": true,
         "archive_page": "",
         "archive_button_label": "",
-        "padding_top": 72,
-        "padding_bottom": 72
+        "padding_top": 88,
+        "padding_bottom": 88
       }
     },
     "private_archive_teaser": {
@@ -188,8 +188,8 @@
         "mobile_content_alignment": "left",
         "section_color_scheme": "scheme-1",
         "color_scheme": "scheme-1",
-        "padding_top": 40,
-        "padding_bottom": 40
+        "padding_top": 88,
+        "padding_bottom": 88
       }
     },
     "17909307571e713dc2": {
@@ -288,8 +288,8 @@
       ],
       "settings": {
         "color_scheme": "scheme-1",
-        "padding_top": 0,
-        "padding_bottom": 48
+        "padding_top": 88,
+        "padding_bottom": 88
       }
     },
     "etikett_band": {
@@ -298,8 +298,8 @@
         "knopf_link": "shopify://products/archiv-etikett",
         "kompakt": true,
         "color_scheme": "scheme-1",
-        "padding_top": 48,
-        "padding_bottom": 48
+        "padding_top": 88,
+        "padding_bottom": 88
       }
     }
   },
