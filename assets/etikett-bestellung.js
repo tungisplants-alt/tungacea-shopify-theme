@@ -541,7 +541,6 @@
     logoFeld.value = logoText[wahl].wert;
     logoHinweisSetzen();
     bilder.forEach(function (bi) { bi.hidden = bi.dataset.ebVorschau !== wahl; });
-    if (logoWeg) logoWeg.hidden = wahl !== 'eigenes';
     entwurfSichern(zustand());
   }
   logoKnoepfe.forEach(function (k) {

@@ -46,8 +46,8 @@ function pruefe(name, ok, info) { n++; if (!ok) { fehler++; console.log('FEHLER 
     pruefe('[' + loc + '] Kopf ohne <h1>', !/<h1/.test(kopf));
     pruefe('[' + loc + '] Kopf mit Ueberschrift, Satz und Eyebrow', kopf.includes('etikett-kopf__heading') && kopf.includes('etikett-kopf__lead') && kopf.includes('etikett-kopf__eyebrow'));
     pruefe('[' + loc + '] Mitgeliefertes Foto mit Alt-Text', kopf.includes('/assets/etikett-foto.jpg') && /alt="[^"]{20,}"/.test(kopf));
-    pruefe('[' + loc + '] Text uebersetzt', loc === 'de' ? kopf.includes('Dein Name, in Acryl graviert.') : kopf.includes('Your name, engraved in acrylic.'));
-    pruefe('['+loc+'] Kopf: Knopf zum Konfigurator und vier Fakten', kopf.includes('href="#etikett-konfigurator"') && (kopf.match(/etikett-kopf__fakt"/g) || []).length === 4);
+    pruefe('[' + loc + '] Text uebersetzt', loc === 'de' ? kopf.includes('Dein Pflanzenname, in Acryl graviert.') : kopf.includes('Your plant name, engraved in acrylic.'));
+    pruefe('['+loc+'] Kopf: Knopf zum Konfigurator und fuenf Fakten (Material, Maße, Dicke, Gravur, Im Freien)', kopf.includes('href="#etikett-konfigurator"') && (kopf.match(/etikett-kopf__fakt"/g) || []).length === 5 && (loc === 'de' ? kopf.includes('MAẞE') && kopf.includes('Acrylglas GS, Frostschwarz, Matt') && kopf.includes('3 mm') : kopf.includes('Thickness')));
     const eigen = await engine.renderFile('etikett-kopf', { section: { id: 's1', settings: { heading: 'Eigene Zeile', bild: { src: '/mein.jpg', alt: 'Mein Bild' }, color_scheme: 'scheme-1' } } });
     pruefe('[' + loc + '] Eigener Text und Bild ersetzen die Standardwerte', eigen.includes('Eigene Zeile') && eigen.includes('/mein.jpg') && !eigen.includes('etikett-foto.jpg'));
     const kompakt = await engine.renderFile('etikett-kopf', { section: { id: 's3', settings: { kompakt: true, color_scheme: 'scheme-1' } } });
@@ -60,8 +60,7 @@ function pruefe(name, ok, info) { n++; if (!ok) { fehler++; console.log('FEHLER 
     pruefe('[' + loc + '] Galerie: eigenes Foto ersetzt nur das eine Standardfoto', galerieEigen.includes('/eigen.jpg') && !galerieEigen.includes('etikett-galerie-2.jpg') && galerieEigen.includes('etikett-galerie-1.jpg'));
     const ablauf = await engine.renderFile('etikett-ablauf', { block: { shopify_attributes: '' }, logo_ab: 36 });
     pruefe('[' + loc + '] Ablauf: fuenf Zeilen, aufgeklappt', (ablauf.match(/etikett-fakten__zeile/g) || []).length === 5 && /<details[^>]* open/.test(ablauf));
-    pruefe('[' + loc + '] Ablauf: Mindestmenge 36 kommt vor', ablauf.includes('36') && !ablauf.includes('{{'));
-    pruefe('[' + loc + '] Ablauf: Mindestmenge aus der Einstellung', (await engine.renderFile('etikett-ablauf', { block: { shopify_attributes: '' }, logo_ab: 48 })).includes('48'));
+    pruefe('[' + loc + '] Ablauf: eigenes Logo nur auf Anfrage, keine Mindestmenge', (loc === 'de' ? ablauf.includes('Nur auf Anfrage. Schreib mir bitte vorher') : ablauf.includes('On request only. Please write to me before you order')) && !ablauf.includes('36') && !ablauf.includes('{{'));
     pruefe('[' + loc + '] Ablauf: Fertigung 1 bis 5 Tage', loc === 'de' ? ablauf.includes('1 bis 5 Tage') : ablauf.includes('1 to 5 days'));
     pruefe('[' + loc + '] Ablauf: Termin-Satz und Versandpreis fuer kleine Sendungen', loc === 'de' ? ablauf.includes('Schreib mir das Datum') && ablauf.includes('6,50 €') : ablauf.includes('Write me the date') && ablauf.includes('€6.50'));
   }
@@ -73,7 +72,7 @@ function pruefe(name, ok, info) { n++; if (!ok) { fehler++; console.log('FEHLER 
   pruefe('Startseite: Etikett-Band nach dem Archiv-Teaser, mit Link zur Etikett-Seite', idx.order[idx.order.indexOf('private_archive_teaser') + 1] === 'etikett_band' && idx.sections.etikett_band.type === 'etikett-kopf' && idx.sections.etikett_band.settings.knopf_link === 'shopify://products/archiv-etikett');
   const main = tpl.sections.main;
   pruefe('Vorlage: Ablauf-Block definiert und in block_order', main.blocks.etikett_ablauf && main.block_order.includes('etikett_ablauf'));
-  pruefe('Vorlage: Mindestmenge fuer eigenes Logo ist 36', main.blocks.etikett_bestellung.settings.logo_ab === 36);
+  pruefe('Vorlage: keine Mindestmenge fuer ein eigenes Logo (nur auf Anfrage)', main.blocks.etikett_bestellung.settings.logo_ab === 0);
   const mp = fs.readFileSync(path.join(THEME, 'sections/main-product.liquid'), 'utf8');
   pruefe('main-product: Ablauf-Block gerendert und im Schema', mp.includes("when 'etikett_ablauf'") && mp.includes('"type": "etikett_ablauf"') && mp.includes('"id": "logo_ab"'));
   const js = fs.readFileSync(path.join(THEME, 'assets/etikett-bestellung.js'), 'utf8');

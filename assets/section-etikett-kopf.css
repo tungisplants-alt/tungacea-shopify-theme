@@ -150,7 +150,7 @@
 /* Vier Fakten in einer Reihe, sobald neben dem Foto genug Platz ist. */
 @media screen and (min-width: 1100px) {
   .etikett-kopf__fakten {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: minmax(0, 1.7fr) repeat(4, minmax(0, 1fr));
     column-gap: 2rem;
   }
 
@@ -187,15 +187,28 @@
   .etikett-kopf:not(.etikett-kopf--kompakt) .etikett-kopf__raster {
     grid-template-columns: minmax(0, 42%) minmax(0, 1fr);
     gap: 1.6rem;
-    align-items: center;
+    align-items: stretch;
   }
 
+  /* Das Foto füllt die ganze Höhe des Textes: oben bündig mit der kleinen Zeile,
+     unten mit der letzten Linie der Fakten. Der Zuschnitt (etikett-foto-schmal)
+     ist dafür hoch und schmal. */
   .etikett-kopf:not(.etikett-kopf--kompakt) .etikett-kopf__foto {
+    position: relative;
     width: 100%;
+    min-height: 32rem;
+  }
+
+  .etikett-kopf:not(.etikett-kopf--kompakt) .etikett-kopf__foto picture,
+  .etikett-kopf:not(.etikett-kopf--kompakt) .etikett-kopf__foto img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
   }
 
   .etikett-kopf:not(.etikett-kopf--kompakt) .etikett-kopf__foto img {
-    aspect-ratio: 1 / 2;
+    aspect-ratio: auto;
     object-fit: cover;
     object-position: 50% 50%;
   }

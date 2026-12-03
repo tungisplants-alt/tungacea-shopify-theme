@@ -68,7 +68,7 @@
         <a class="etikett-kopf__knopf" href="{{ section.settings.knopf_link | default: '#etikett-konfigurator' }}">{{ 'etikett_kopf.cta' | t }}</a>
         {%- unless section.settings.kompakt -%}
         <dl class="etikett-kopf__fakten">
-          {%- for k in (1..4) -%}
+          {%- for k in (1..5) -%}
             {%- liquid
               assign l_key = 'etikett_kopf.fact_' | append: k | append: '_label'
               assign v_key = 'etikett_kopf.fact_' | append: k | append: '_value'
@@ -91,7 +91,7 @@
         {%- else -%}
           <picture>
             {%- unless section.settings.kompakt -%}
-              <source media="(max-width: 749px)" srcset="{{ 'etikett-foto-schmal.jpg' | asset_url }}" width="600" height="1200">
+              <source media="(max-width: 749px)" srcset="{{ 'etikett-foto-schmal.jpg' | asset_url }}" width="600" height="2069">
             {%- endunless -%}
             <img
               src="{{ foto_datei | asset_url }}"
