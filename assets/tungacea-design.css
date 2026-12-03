@@ -42,16 +42,6 @@
   padding: 0 3rem;
 }
 
-/* Die beiden Knöpfe im Banner stehen nebeneinander; der zweite liegt auf einer
-   dunklen Fläche, damit er auf dem Foto lesbar bleibt. */
-.banner__buttons {
-  max-width: 62rem;
-}
-
-.banner .button--secondary {
-  background: rgba(10, 10, 10, 0.3);
-}
-
 /* ---------- 4. "Weiter": vier ruhige Zeilen auf einer Fläche ----------
    Keine Kacheln und keine Linien dazwischen: Titel in Cormorant, kleine Zeile
    darunter, rechts der Pfeil. Jede Zeile ist mindestens 64 px hoch und ganz
@@ -171,10 +161,29 @@
   }
 }
 
-/* Banner: Haupt- und Textlink stehen in einer Reihe, der Textlink mit Abstand. */
-.banner__buttons {
+/* Banner: der Knopf steht oben, der Textlink darunter (Handy und Desktop). */
+.banner__buttons--multiple {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.8rem;
+}
+
+.banner--content-align-center .banner__buttons--multiple {
   align-items: center;
-  gap: 1rem 3rem;
+}
+
+.banner--content-align-right .banner__buttons--multiple {
+  align-items: flex-end;
+}
+
+@media screen and (max-width: 749px) {
+  .banner--content-align-mobile-center .banner__buttons--multiple {
+    align-items: center;
+  }
+
+  .banner--content-align-mobile-right .banner__buttons--multiple {
+    align-items: flex-end;
+  }
 }
 
 /* ---------- 4c. Lesbarkeit ----------
