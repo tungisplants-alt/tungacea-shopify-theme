@@ -89,13 +89,18 @@
             | image_tag: widths: '450, 700, 900, 1100', sizes: '(min-width: 750px) 40vw, 92vw', alt: bild_alt, loading: image_laden
           }}
         {%- else -%}
-          <img
-            src="{{ foto_datei | asset_url }}"
-            width="{{ foto_breite }}"
-            height="{{ foto_hoehe }}"
-            alt="{{ bild_alt | escape }}"
-            loading="{% if section.index > 2 %}lazy{% else %}eager{% endif %}"
-          >
+          <picture>
+            {%- unless section.settings.kompakt -%}
+              <source media="(max-width: 749px)" srcset="{{ 'etikett-foto-schmal.jpg' | asset_url }}" width="600" height="1200">
+            {%- endunless -%}
+            <img
+              src="{{ foto_datei | asset_url }}"
+              width="{{ foto_breite }}"
+              height="{{ foto_hoehe }}"
+              alt="{{ bild_alt | escape }}"
+              loading="{% if section.index > 2 %}lazy{% else %}eager{% endif %}"
+            >
+          </picture>
         {%- endif -%}
         {%- unless section.settings.kompakt -%}
           <figcaption class="etikett-kopf__bildtext">{{ 'etikett_kopf.caption' | t }}</figcaption>
