@@ -1,6 +1,7 @@
 /*
- * Kopf der Etikett-Seite (sections/etikett-kopf.liquid): Text und ein echtes
- * Foto des Etiketts. Am Handy steht das Foto unter dem Text, ab Tablet daneben.
+ * Kopf der Etikett-Seite (sections/etikett-kopf.liquid): ein echtes Foto des
+ * Etiketts und der Text mit den Fakten. Das Foto kommt zuerst: am Handy oben,
+ * ab Tablet links neben dem Text.
  * Rahmen und Linien im System von Produktseite und Archiv (--tg-* aus
  * tungacea.css).
  */
@@ -47,6 +48,7 @@
   margin: 2.2rem 0 0;
   padding: 1.3rem 3rem;
   border: 1px solid rgba(236, 226, 204, 0.55);
+  border-radius: var(--buttons-radius, 10px);
   font-size: 1.2rem;
   letter-spacing: 0.16em;
   text-transform: uppercase;
@@ -94,18 +96,23 @@
 }
 
 .etikett-kopf__bildtext {
-  padding: 1rem 1.4rem 1.2rem;
+  padding: 1rem 0 0;
   font-size: 1.1rem;
   letter-spacing: 0.16em;
+  text-align: center;
   text-transform: uppercase;
   color: rgba(210, 198, 173, 0.78);
-  border-top: 1px solid var(--tg-linie, rgba(236, 226, 204, 0.14));
 }
 
 .etikett-kopf__foto {
   margin: 0;
   justify-self: center;
-  width: min(100%, 30rem);
+  width: min(78%, 30rem);
+}
+
+/* Das Foto kommt zuerst: am Handy ueber dem Text, ab Tablet links daneben. */
+.etikett-kopf:not(.etikett-kopf--kompakt) .etikett-kopf__foto {
+  order: -1;
 }
 
 /* Das Foto wird nicht beschnitten (kein cover, keine Maximalhoehe): Das Etikett
@@ -129,7 +136,7 @@
 
 @media screen and (min-width: 750px) {
   .etikett-kopf__raster {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 36rem);
+    grid-template-columns: minmax(0, 32rem) minmax(0, 1fr);
     gap: 6.4rem;
     align-items: center;
   }
@@ -137,7 +144,10 @@
   .etikett-kopf__foto {
     width: 100%;
   }
+}
 
+/* Vier Fakten in einer Reihe, sobald neben dem Foto genug Platz ist. */
+@media screen and (min-width: 1100px) {
   .etikett-kopf__fakten {
     grid-template-columns: repeat(4, minmax(0, 1fr));
     column-gap: 2rem;
