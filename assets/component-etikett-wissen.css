@@ -1,0 +1,16 @@
+/*
+ * "Gut zu wissen" der Etikett-Seite (sections/etikett-wissen.liquid): dieselbe
+ * Karte mit zugeklappten Zeilen wie unter dem Kauf (component-produktkarten.css),
+ * hier unter der Galerie und auf Lesebreite begrenzt.
+ */
+.etikett-wissen__inner {
+  max-width: 72rem;
+}
+
+.etikett-wissen .pg__kopf {
+  margin-top: 0;
+}
+
+.etikett-wissen .share-button {
+  margin-top: 0.8rem;
+}

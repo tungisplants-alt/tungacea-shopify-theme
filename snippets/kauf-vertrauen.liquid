@@ -14,11 +14,7 @@
   Versandraten in Shopify passen (Pflanzen 8,99 EUR, kleine Sendungen ab 6,50 EUR).
 {% endcomment %}
 {%- if template.suffix == 'etikett' -%}
-<ul class="kauf-vertrauen list-unstyled" role="list">
-  <li>{{ 'products.product.kaufkarte.label_make' | t }}</li>
-  <li>{{ 'products.product.kaufkarte.label_ship' | t }}</li>
-  <li>{{ 'products.product.kaufkarte.label_cost' | t }}</li>
-</ul>
+{%- comment -%} Auf der Etikett-Seite stehen Fertigung und Versand schon unter "Gut zu wissen": hier nichts. {%- endcomment -%}
 {%- else -%}
 <ul class="kauf-vertrauen list-unstyled" role="list">
   <li>{{ 'products.product.kaufkarte.trust_ship' | t }}</li>

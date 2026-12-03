@@ -53,6 +53,8 @@ function pruefe(name, ok, info) { n++; if (!ok) { fehler++; console.log('FEHLER 
     const kompakt = await engine.renderFile('etikett-kopf', { section: { id: 's3', settings: { kompakt: true, color_scheme: 'scheme-1' } } });
     pruefe('[' + loc + '] Kopf kompakt: keine Fakten, keine Bildunterschrift, Knopf bleibt', kompakt.includes('etikett-kopf--kompakt') && !kompakt.includes('etikett-kopf__fakt') && !kompakt.includes('etikett-kopf__bildtext') && kompakt.includes('etikett-kopf__knopf'));
     pruefe('[' + loc + '] Kopf normal: nicht kompakt', !kopf.includes('etikett-kopf--kompakt') && kopf.includes('etikett-kopf__bildtext'));
+    const wissenHtml = await engine.renderFile('etikett-wissen', { section: { id: 's4', settings: { padding_top: 0, padding_bottom: 88, color_scheme: 'scheme-1' }, blocks: [{ type: 'etikett_details', shopify_attributes: '', settings: {} }, { type: 'etikett_ablauf', shopify_attributes: '', settings: {} }, { type: 'versandinfo', shopify_attributes: '', settings: { zeile_1: '', zeile_2: '', zeile_3: '' } }] }, product: { url: '/products/archiv-etikett' }, request: { origin: 'https://example.com' } });
+    pruefe('[' + loc + '] Gut zu wissen: Kopfzeile, Fakten und So laeuft es', wissenHtml.includes('pg--wissen') && wissenHtml.includes('etikett-fakten') && (wissenHtml.match(/produkt-klappe /g) || []).length >= 2 && !wissenHtml.includes('translation missing') && (loc === 'de' ? wissenHtml.includes('Gut zu wissen') && wissenHtml.includes('Acrylglas GS, Frostschwarz, Matt') : wissenHtml.includes('Good to know') || wissenHtml.includes('Acrylic glass GS')));
     const galerie = await engine.renderFile('etikett-galerie', { section: { id: 's2', settings: { padding_top: 36, padding_bottom: 52, color_scheme: 'scheme-1' } } });
     pruefe('[' + loc + '] Galerie: vier Fotos mit Alt-Text, ohne <h1>', (galerie.match(/etikett-galerie-[1-4]\.jpg/g) || []).length === 4 && (galerie.match(/alt="[^"]{20,}"/g) || []).length === 4 && !/<h1/.test(galerie) && !galerie.includes('translation missing'));
     pruefe('[' + loc + '] Galerie: Text uebersetzt', loc === 'de' ? galerie.includes('Das Etikett im Topf') : galerie.includes('The label in the pot'));
@@ -71,7 +73,9 @@ function pruefe(name, ok, info) { n++; if (!ok) { fehler++; console.log('FEHLER 
   const idx = JSON.parse(rawI.slice(rawI.indexOf('\n{\n') + 1));
   pruefe('Startseite: Etikett-Band nach dem Archiv-Teaser, mit Link zur Etikett-Seite', idx.order[idx.order.indexOf('private_archive_teaser') + 1] === 'etikett_band' && idx.sections.etikett_band.type === 'etikett-kopf' && idx.sections.etikett_band.settings.knopf_link === 'shopify://products/archiv-etikett');
   const main = tpl.sections.main;
-  pruefe('Vorlage: Ablauf-Block definiert und in block_order', main.blocks.etikett_ablauf && main.block_order.includes('etikett_ablauf'));
+  pruefe('Vorlage: Reihenfolge Kopf, Produkt, Galerie, Gut zu wissen (Bilder oben, Nachlesen unten)', tpl.order.join(',') === 'kopf,main,galerie,wissen' && tpl.sections.wissen.type === 'etikett-wissen');
+  const wissen = tpl.sections.wissen;
+  pruefe('Vorlage: Ablauf, Fakten, Versand, Fragen und Teilen stehen unter Gut zu wissen, nicht mehr im Produkt', ['etikett_details', 'etikett_ablauf', 'versandinfo', 'fragen', 'share'].every((k) => wissen.blocks[k] && wissen.block_order.includes(k) && !main.blocks[k] && !main.block_order.includes(k)));
   pruefe('Vorlage: keine Mindestmenge fuer ein eigenes Logo (nur auf Anfrage)', main.blocks.etikett_bestellung.settings.logo_ab === 0);
   const mp = fs.readFileSync(path.join(THEME, 'sections/main-product.liquid'), 'utf8');
   pruefe('main-product: Ablauf-Block gerendert und im Schema', mp.includes("when 'etikett_ablauf'") && mp.includes('"type": "etikett_ablauf"') && mp.includes('"id": "logo_ab"'));

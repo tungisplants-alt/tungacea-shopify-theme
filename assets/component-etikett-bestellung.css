@@ -669,3 +669,16 @@
 #etikett-konfigurator {
   scroll-margin-top: 9rem;
 }
+
+/* Hinweis unter der Vorschau in der Logo-Karte: bekommt denselben Innenabstand wie die Zeilen. */
+.eb__logo-text {
+  padding: 1.4rem 1.6rem 1.6rem;
+}
+
+.eb__logo-text .eb__tipp {
+  margin: 0;
+}
+
+.eb__logo-text .eb__logo-weg {
+  margin-top: 1.2rem;
+}

@@ -38,27 +38,6 @@
           "type": "description",
           "settings": {}
         },
-        "versandinfo": {
-          "type": "versandinfo",
-          "settings": {
-            "zeile_1": "",
-            "zeile_2": "",
-            "zeile_3": ""
-          }
-        },
-        "fragen": {
-          "type": "fragen",
-          "settings": {
-            "titel": "",
-            "text": ""
-          }
-        },
-        "share": {
-          "type": "share",
-          "settings": {
-            "share_label": "Teilen"
-          }
-        },
         "etikett_bestellung": {
           "type": "etikett_bestellung",
           "settings": {
@@ -69,14 +48,6 @@
             "preis_2": 200,
             "logo_ab": 0
           }
-        },
-        "etikett_details": {
-          "type": "etikett_details",
-          "settings": {}
-        },
-        "etikett_ablauf": {
-          "type": "etikett_ablauf",
-          "settings": {}
         }
       },
       "block_order": [
@@ -85,12 +56,7 @@
         "price",
         "etikett_bestellung",
         "buy_buttons",
-        "description",
-        "etikett_details",
-        "etikett_ablauf",
-        "versandinfo",
-        "fragen",
-        "share"
+        "description"
       ],
       "settings": {
         "enable_sticky_info": true,
@@ -121,11 +87,57 @@
         "padding_top": 88,
         "padding_bottom": 88
       }
+    },
+    "wissen": {
+      "type": "etikett-wissen",
+      "blocks": {
+        "etikett_details": {
+          "type": "etikett_details",
+          "settings": {}
+        },
+        "etikett_ablauf": {
+          "type": "etikett_ablauf",
+          "settings": {}
+        },
+        "versandinfo": {
+          "type": "versandinfo",
+          "settings": {
+            "zeile_1": "",
+            "zeile_2": "",
+            "zeile_3": ""
+          }
+        },
+        "fragen": {
+          "type": "fragen",
+          "settings": {
+            "titel": "",
+            "text": ""
+          }
+        },
+        "share": {
+          "type": "share",
+          "settings": {
+            "share_label": "Teilen"
+          }
+        }
+      },
+      "block_order": [
+        "etikett_details",
+        "etikett_ablauf",
+        "versandinfo",
+        "fragen",
+        "share"
+      ],
+      "settings": {
+        "padding_top": 0,
+        "padding_bottom": 88
+      }
     }
   },
   "order": [
     "kopf",
     "main",
-    "galerie"
+    "galerie",
+    "wissen"
   ]
 }

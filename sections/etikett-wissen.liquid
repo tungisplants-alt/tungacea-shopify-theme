@@ -1,0 +1,105 @@
+{% comment %}
+  Tungacea — "Gut zu wissen" der Etikett-Seite, als eigener Abschnitt UNTER der
+  Foto-Galerie (Vorlage product.etikett): erst die Bilder und der Kauf, danach
+  das Nachlesen. Dieselben zugeklappten Zeilen wie sonst unter dem Kauf in der
+  Produktspalte (Baustein produkt-klappe): Das Etikett, So läuft es, Versand,
+  Hast du Fragen?, dazu "Teilen".
+
+  Die Zeilen sind dieselben Snippets wie in main-product.liquid; hier nur an
+  anderer Stelle eingehängt. Die Texte stehen unverändert in den Sprachdateien
+  (products.product.etikett_details, .etikett_ablauf, .versandinfo, .fragen).
+{% endcomment %}
+{{ 'component-produkt-klappe.css' | asset_url | stylesheet_tag }}
+{{ 'component-produktkarten.css' | asset_url | stylesheet_tag }}
+{{ 'component-etikett-wissen.css' | asset_url | stylesheet_tag }}
+
+{%- style -%}
+  .section-{{ section.id }}-padding {
+    padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
+    padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
+  }
+
+  @media screen and (min-width: 750px) {
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+{%- endstyle -%}
+
+<div class="etikett-wissen color-{{ section.settings.color_scheme }} gradient section-{{ section.id }}-padding" data-testid="etikett-wissen">
+  <div class="page-width">
+    <div class="etikett-wissen__inner">
+      <h3 class="pg__kopf">{{ 'products.product.gruppen.wissen' | t }}</h3>
+      <div class="pg pg--wissen">
+        {%- for block in section.blocks -%}
+          {%- case block.type -%}
+            {%- when 'etikett_details' -%}
+              {% render 'etikett-details', block: block %}
+            {%- when 'etikett_ablauf' -%}
+              {% render 'etikett-ablauf', block: block, logo_ab: 0 %}
+            {%- when 'versandinfo' -%}
+              {% render 'versandinfo', block: block %}
+            {%- when 'fragen' -%}
+              {% render 'produkt-fragen', block: block %}
+          {%- endcase -%}
+        {%- endfor -%}
+      </div>
+      {%- for block in section.blocks -%}
+        {%- if block.type == 'share' -%}
+          {%- liquid
+            assign share_url = product.url | prepend: request.origin
+            render 'share-button', block: block, share_link: share_url
+          -%}
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Etikett: Gut zu wissen",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    { "type": "color_scheme", "id": "color_scheme", "label": "Farbschema", "default": "scheme-1" },
+    { "type": "range", "id": "padding_top", "min": 0, "max": 100, "step": 4, "unit": "px", "label": "Abstand oben", "default": 88 },
+    { "type": "range", "id": "padding_bottom", "min": 0, "max": 100, "step": 4, "unit": "px", "label": "Abstand unten", "default": 88 }
+  ],
+  "blocks": [
+    { "type": "etikett_details", "name": "Das Etikett (Fakten)", "limit": 1, "settings": [{ "type": "paragraph", "content": "Zugeklappte Zeile mit Maßen, Material, Gravur, Namen, Haltbarkeit und Fertigung. Die Texte stehen im Sprach-Editor unter products.product.etikett_details." }] },
+    { "type": "etikett_ablauf", "name": "Etikett: So läuft es", "limit": 1, "settings": [{ "type": "paragraph", "content": "Aufgeklappte Zeile mit Bestellung, Lieferzeit, Versand und Hinweis zum eigenen Logo. Die Texte stehen im Sprach-Editor unter products.product.etikett_ablauf." }] },
+    {
+      "type": "versandinfo",
+      "name": "Versandinfo",
+      "limit": 1,
+      "settings": [
+        { "type": "paragraph", "content": "Zugeklappte Zeile \"Versand & Lieferung\". Die Aussagen müssen zu den Versandbedingungen passen." },
+        { "type": "text", "id": "zeile_1", "label": "Zeile 1: Liefergebiet und Dienstleister", "info": "Leer lassen: Dann wird übersetzt." },
+        { "type": "text", "id": "zeile_2", "label": "Zeile 2: Versandtage und Laufzeit", "info": "Leer lassen: Dann wird übersetzt." },
+        { "type": "text", "id": "zeile_3", "label": "Zeile 3: Verschiebung bei Frost und Hitze", "info": "Leer lassen: Dann wird übersetzt." }
+      ]
+    },
+    {
+      "type": "fragen",
+      "name": "Hast du Fragen?",
+      "limit": 1,
+      "settings": [
+        { "type": "paragraph", "content": "Zugeklappte Zeile mit einem kurzen Satz und dem Weg per WhatsApp. Ohne gültige Nummer (Theme-Einstellungen, Kontakt-Knopf) erscheint sie nicht." },
+        { "type": "text", "id": "titel", "label": "Titel", "info": "Leer lassen: Dann wird übersetzt." },
+        { "type": "textarea", "id": "text", "label": "Satz darin", "info": "Leer lassen: Dann wird übersetzt." }
+      ]
+    },
+    {
+      "type": "share",
+      "name": "Teilen",
+      "limit": 1,
+      "settings": [
+        { "type": "text", "id": "share_label", "label": "Beschriftung", "default": "Teilen" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Etikett: Gut zu wissen" }]
+}
+{% endschema %}
