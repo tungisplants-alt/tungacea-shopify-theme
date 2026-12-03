@@ -71,10 +71,9 @@ async function baueProdukt() {
       case 'etikett_bestellung':
         info.push('<!-- liquid:etikett-bestellung -->' + await snippet('etikett-bestellung', id)); break;
       case 'buy_buttons':
-        info.push('<div class="product-form" data-quelle="nachbau:buy_buttons"><div class="product-form__buttons">' +
-          '<button type="button" class="product-form__submit button button--full-width button--primary"><span>In den Warenkorb</span></button>' +
-          '<div class="shopify-payment-button"><button type="button" class="shopify-payment-button__button shopify-payment-button__button--unbranded">Jetzt kaufen</button></div>' +
-          '</div></div>'); break;
+        info.push('<h3 class="pg__kopf" data-quelle="nachbau:kauf-gruppe">Deine Auswahl</h3><div class="pg pg--kauf"><product-form class="product-form"><div class="product-form__buttons">' +
+          '<button type="button" class="product-form__submit button button--full-width button--primary"><span>In den Warenkorb legen</span></button>' +
+          '</div></product-form></div>'); break;
       case 'description':
         info.push('<div class="product__description rte quantity-popover-container" data-quelle="nachbau:description"><p style="opacity:.6">(Produktbeschreibung aus Shopify — in der Vorschau nicht vorhanden)</p></div>'); break;
       case 'etikett_details':

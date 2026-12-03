@@ -164,3 +164,38 @@
   padding-top: 1.2rem;
   padding-bottom: 1.2rem;
 }
+
+/* Der Warenkorb-Knopf gehört zur Summe: keine eigene Karte "Deine Auswahl", sondern
+   direkt unter der Preiskarte, in voller Breite. */
+.template-product-etikett .pg__kopf:has(+ .pg--kauf) {
+  display: none;
+}
+
+.template-product-etikett .pg.pg--kauf {
+  margin: 0 0 2.4rem;
+  border: 0;
+  background: none;
+}
+
+.template-product-etikett .pg--kauf product-form,
+.template-product-etikett .pg--kauf > .product-form {
+  padding: 0;
+  border-top: 0;
+}
+
+.template-product-etikett .pg--kauf .product-form__submit {
+  min-height: 5.6rem;
+  width: 100%;
+}
+
+.template-product-etikett .eb {
+  margin-bottom: 1.2rem;
+}
+
+.template-product-etikett .eb__teil.eb__summe {
+  margin-bottom: 0;
+}
+
+.template-product-etikett .product-form__buttons {
+  max-width: none;
+}

@@ -182,11 +182,13 @@
     streifen.setAttribute('aria-label', [gattungText].concat(zeilen).join(' '));
 
     var n = liste.length;
-    streifenNr.textContent = beispiel ? d.tBeispiel : (vorschauIdx + 1) + ' / ' + n;
+    streifenNr.textContent = beispiel ? d.tBeispiel : (n > 1 ? (vorschauIdx + 1) + ' / ' + n : '');
     streifenInfo.textContent = (!beispiel && zeilen.length === 2) ? d.tZweiZeilen : '';
     streifenLeiste.classList.toggle('hat-viele', n > 1);
     streifenZurueck.disabled = n < 2;
     streifenWeiter.disabled = n < 2;
+    streifenZurueck.hidden = n < 2;
+    streifenWeiter.hidden = n < 2;
   }
 
   if (streifenZurueck) {
@@ -219,7 +221,7 @@
     });
     inp.value = wert || '';
     var hinweis = el('span', 'eb__hinweis', { 'aria-live': 'polite' });
-    var weg = el('button', 'eb__weg', { type: 'button', 'aria-label': d.tWeg, tabindex: '-1' });
+    var weg = el('button', 'eb__weg', { type: 'button', 'aria-label': d.tWeg });
     weg.innerHTML = '&times;';
     li.appendChild(inp);
     li.appendChild(hinweis);
@@ -537,6 +539,7 @@
       var an = k.dataset.ebLogo === wahl;
       k.classList.toggle('ist-aktiv', an);
       k.setAttribute('aria-checked', String(an));
+      k.tabIndex = an ? 0 : -1;
     });
     logoFeld.value = logoText[wahl].wert;
     logoHinweisSetzen();
@@ -545,7 +548,28 @@
     entwurfSichern(zustand());
   }
   logoKnoepfe.forEach(function (k) {
+    k.tabIndex = k.classList.contains('ist-aktiv') ? 0 : -1;
     k.addEventListener('click', function () { logoSetzen(k.dataset.ebLogo); aktualisieren(); });
+    // Pfeiltasten wechseln den Reiter, wie bei einer Auswahlgruppe ueblich.
+    k.addEventListener('keydown', function (e) {
+      var schritt = (e.key === 'ArrowRight' || e.key === 'ArrowDown') ? 1 : (e.key === 'ArrowLeft' || e.key === 'ArrowUp') ? -1 : 0;
+      if (!schritt) return;
+      e.preventDefault();
+      var i = logoKnoepfe.indexOf(k);
+      var next = logoKnoepfe[(i + schritt + logoKnoepfe.length) % logoKnoepfe.length];
+      logoSetzen(next.dataset.ebLogo);
+      next.focus();
+      aktualisieren();
+    });
+  });
+  // "Namen eintippen" im Kopf der Seite springt nicht nur hierher, sondern setzt den Cursor ins Namensfeld.
+  [].slice.call(document.querySelectorAll('a[href="#etikett-konfigurator"]')).forEach(function (a) {
+    a.addEventListener('click', function () {
+      setTimeout(function () {
+        var erste = gruppenBox.querySelector('.eb__name');
+        if (erste) { try { erste.focus({ preventScroll: true }); } catch (x) { erste.focus(); } }
+      }, 450);
+    });
   });
 
   /* ------------------------------------------------------------ Warenkorb */
@@ -591,6 +615,10 @@
       aktualisieren(false);
       if (anzahlUngueltig > 0) {
         e.preventDefault(); e.stopImmediatePropagation();
+        // Zeilen mit Fehlern duerfen nicht hinter "weitere anzeigen" liegen.
+        gruppenBox.querySelectorAll('.eb__gruppe').forEach(function (ge) {
+          if (ge.querySelector('.eb__zeile.hat-fehler')) { ge.dataset.zu = '0'; faltenAnwenden(ge); }
+        });
         var schlecht = gruppenBox.querySelector('.eb__zeile.hat-fehler .eb__name') || gruppenBox.querySelector('.eb__gruppe.hat-fehler .eb__gattung');
         fehler(ersetzen(d.tFehlerPasst, { n: anzahlUngueltig }), schlecht);
         return;

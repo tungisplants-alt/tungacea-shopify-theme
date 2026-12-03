@@ -61,7 +61,7 @@
       "settings": {
         "enable_sticky_info": true,
         "color_scheme": "scheme-1",
-        "media_size": "medium",
+        "media_size": "small",
         "constrain_to_viewport": false,
         "media_fit": "contain",
         "gallery_layout": "thumbnail",
@@ -70,22 +70,22 @@
         "image_zoom": "lightbox",
         "hide_variants": true,
         "enable_video_looping": false,
-        "padding_top": 88,
-        "padding_bottom": 88
+        "padding_top": 40,
+        "padding_bottom": 24
       }
     },
     "kopf": {
       "type": "etikett-kopf",
       "settings": {
         "padding_top": 64,
-        "padding_bottom": 88
+        "padding_bottom": 48
       }
     },
     "galerie": {
       "type": "etikett-galerie",
       "settings": {
-        "padding_top": 88,
-        "padding_bottom": 88
+        "padding_top": 40,
+        "padding_bottom": 40
       }
     },
     "wissen": {

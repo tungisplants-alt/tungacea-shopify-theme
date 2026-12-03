@@ -171,8 +171,8 @@
       "etikett_details": {
         "title": "Das Etikett",
         "subtitle": "Wetterfest · UV-beständig · aus recyceltem Acryl",
-        "size_label": "Maße",
-        "size_value": "16 × 120 mm, 3 mm stark",
+        "size_label": "MAẞE",
+        "size_value": "16 × 120 mm (Breite × Länge), 3 mm dick",
         "material_label": "Material",
         "material_value": "Acrylglas GS, Frostschwarz, Matt",
         "outdoor_label": "Im Freien",
@@ -214,7 +214,7 @@
         "too_long": "Zu lang",
         "bad_char": "Zeichen nicht möglich: {{ z }}",
         "full": "Länger geht es nicht",
-        "error_fit": "Bei {{ n }} Namen passt etwas nicht. Kürze sie oder prüfe die Zeichen.",
+        "error_fit": "Bei {{ n }} Namen passt etwas nicht. Prüfe die markierten Zeilen: Länge oder Zeichen.",
         "genus_too_long": "Die Gattung ist zu lang.",
         "logo_tungacea": "Tungacea",
         "logo_none": "Ohne Logo",
@@ -978,12 +978,12 @@
   },
   "etikett_galerie": {
     "eyebrow": "Aus der Nähe",
-    "heading": "Das Etikett im Topf",
-    "lead": "Derselbe Name aus vier Blickwinkeln: quer auf dem Lavagestein, von nahem und von der Seite. Die Gravur ist hell auf mattem Schwarz.",
-    "image_alt_1": "Ein schwarzes Pflanzenetikett liegt quer auf dem Lavagestein in einem dunklen Topf. Darauf stehen das Logo, ANTHURIUM und RED VEIN DARK PHOENIX.",
-    "image_alt_2": "Nahaufnahme des Etiketts auf dem Topfrand: das helle Logo und die Schrift ANTHURIUM, RED VEIN DARK PHOENIX auf mattem Schwarz.",
-    "image_alt_3": "Das schwarze Etikett steht leicht schräg im Lavagestein. Das Logo und der Name sind längs graviert.",
-    "image_alt_4": "Die Spitze des Etiketts ragt über den Topfrand, darunter das Lavagestein. Vom Namen ist ANTHURIUM RED VEIN DARK PHOENIX angeschnitten zu sehen."
+    "heading": "Das Etikett im Detail",
+    "lead": "Die Spitze, das Logo, der Name und das Lavagestein, in dem das Etikett steckt. Die Gravur ist hell auf mattem Schwarz.",
+    "image_alt_1": "Nahaufnahme der Spitze des schwarzen Etiketts, das über dem Lavagestein im Topf liegt.",
+    "image_alt_2": "Das helle Logo und der Anfang des Namens ANTHURIUM RED VEIN DARK PHOENIX auf dem Etikett am Topfrand.",
+    "image_alt_3": "Logo und Name längs auf dem schräg stehenden schwarzen Etikett, in heller Gravur.",
+    "image_alt_4": "Das Lavagestein im dunklen Topf, darüber ein Stück des Etiketts mit angeschnittenem Namen."
   },
   "etikett_kopf": {
     "eyebrow": "Pflanzenetikett",

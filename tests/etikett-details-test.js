@@ -18,7 +18,7 @@ engine.registerFilter('t', function (key) {
 });
 
 const soll = {
-  de: ['Das Etikett', 'Wetterfest · UV-beständig · aus recyceltem Acryl', 'Maße', '16 × 120 mm, 3 mm stark', 'Material', 'Acrylglas GS, Frostschwarz, Matt', 'Im Freien', 'UV-, frost- und feuchtigkeitsbeständig', 'Stabilität', '30-mal stärker als Glas, dabei leichter', 'Nachhaltig', 'Aus recyceltem Acryl', 'Gravur', 'kein Aufdruck', 'Namen', 'bis zu zwei Zeilen', 'Fertigung', 'Bei Verzug melde ich mich', '<details', '<dl class="etikett-fakten">', 'produkt-klappe__sub'],
+  de: ['Das Etikett', 'Wetterfest · UV-beständig · aus recyceltem Acryl', 'MAẞE', '16 × 120 mm (Breite × Länge), 3 mm dick', 'Material', 'Acrylglas GS, Frostschwarz, Matt', 'Im Freien', 'UV-, frost- und feuchtigkeitsbeständig', 'Stabilität', '30-mal stärker als Glas, dabei leichter', 'Nachhaltig', 'Aus recyceltem Acryl', 'Gravur', 'kein Aufdruck', 'Namen', 'bis zu zwei Zeilen', 'Fertigung', 'Bei Verzug melde ich mich', '<details', '<dl class="etikett-fakten">', 'produkt-klappe__sub'],
   en: ['The label', 'Weatherproof · UV-resistant · made from recycled acrylic', 'Size', 'Outdoors', 'Strength', 'Sustainable', 'Engraving', 'Production', '30 times stronger than glass'],
 };
 // Die Zahl bei der Stabilitaet ist 30 (so steht sie in den FAQ des Haendlers); die 20 aus der Erinnerung gilt nicht.

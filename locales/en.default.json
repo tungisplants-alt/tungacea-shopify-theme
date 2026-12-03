@@ -181,7 +181,7 @@
         "title": "The label",
         "subtitle": "Weatherproof · UV-resistant · made from recycled acrylic",
         "size_label": "Size",
-        "size_value": "16 × 120 mm, 3 mm thick",
+        "size_value": "16 × 120 mm (width × length), 3 mm thick",
         "material_label": "Material",
         "material_value": "Acrylic glass GS, frost black, matte",
         "outdoor_label": "Outdoors",
@@ -223,7 +223,7 @@
         "too_long": "Too long",
         "bad_char": "Character not possible: {{ z }}",
         "full": "That is the maximum length",
-        "error_fit": "{{ n }} names do not fit. Shorten them or check the characters.",
+        "error_fit": "{{ n }} names do not fit. Check the marked lines: length or characters.",
         "genus_too_long": "The genus is too long.",
         "logo_tungacea": "Tungacea",
         "logo_none": "No logo",
@@ -978,12 +978,12 @@
   },
   "etikett_galerie": {
     "eyebrow": "Up close",
-    "heading": "The label in the pot",
-    "lead": "The same name from four angles: lying across the lava rock, up close, and from the side. The engraving is light on matte black.",
-    "image_alt_1": "A black plant label lies across the lava rock in a dark pot. It carries the logo, ANTHURIUM and RED VEIN DARK PHOENIX.",
-    "image_alt_2": "Close-up of the label on the rim of the pot: the light logo and the text ANTHURIUM, RED VEIN DARK PHOENIX on matte black.",
-    "image_alt_3": "The black label stands slightly tilted in the lava rock. The logo and the name are engraved lengthwise.",
-    "image_alt_4": "The tip of the label sticks out over the rim of the pot, with lava rock below. The name ANTHURIUM RED VEIN DARK PHOENIX is partly cropped."
+    "heading": "The label in detail",
+    "lead": "The tip, the logo, the name and the lava rock the label sits in. The engraving is light on matte black.",
+    "image_alt_1": "Close-up of the tip of the black label lying over the lava rock in the pot.",
+    "image_alt_2": "The light logo and the start of the name ANTHURIUM RED VEIN DARK PHOENIX on the label at the rim of the pot.",
+    "image_alt_3": "Logo and name lengthwise on the tilted black label, in light engraving.",
+    "image_alt_4": "The lava rock in the dark pot, with part of the label and a cropped name above."
   },
   "etikett_kopf": {
     "eyebrow": "Plant label",
