@@ -116,8 +116,9 @@
 }
 
 /* Das Foto wird nicht beschnitten (kein cover, keine Maximalhoehe): Das Etikett
-   behaelt Luft nach oben und unten. Alle vier Raender laufen in den
-   Seitenhintergrund aus, damit kein Rechteck stehen bleibt. */
+   behaelt Luft nach oben und unten. Der Boden mit den Steinen bleibt sichtbar;
+   die Raender blenden nur so weit aus, dass kein Rechteck stehen bleibt (das
+   Schwarz des Fotos geht ueber den Blend-Modus ohnehin in die Seitenfarbe ueber). */
 .etikett-kopf__foto img {
   display: block;
   width: 100%;
@@ -126,11 +127,11 @@
   object-fit: contain;
   /* Dunklere Stellen als die Seitenfarbe werden zur Seitenfarbe: keine Kante. */
   mix-blend-mode: lighten;
-  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 9%, #000 91%, transparent 100%),
-    linear-gradient(to right, transparent 0, #000 12%, #000 88%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 8%, #000 95%, transparent 100%),
+    linear-gradient(to right, transparent 0, #000 7%, #000 93%, transparent 100%);
   -webkit-mask-composite: source-in;
-  mask-image: linear-gradient(to bottom, transparent 0, #000 9%, #000 91%, transparent 100%),
-    linear-gradient(to right, transparent 0, #000 12%, #000 88%, transparent 100%);
+  mask-image: linear-gradient(to bottom, transparent 0, #000 8%, #000 95%, transparent 100%),
+    linear-gradient(to right, transparent 0, #000 7%, #000 93%, transparent 100%);
   mask-composite: intersect;
 }
 
