@@ -336,14 +336,17 @@ h1, h2, h3, h4, h5,
   opacity: 1;
   pointer-events: none;
   z-index: 1;
-  background: linear-gradient(to bottom, rgba(10, 10, 10, 0) 62%, rgb(10, 10, 10) 100%),
+  background: linear-gradient(to bottom, rgba(10, 10, 10, 0.9) 0%, rgba(10, 10, 10, 0) 18%),
+    linear-gradient(to bottom, rgba(10, 10, 10, 0) 48%, rgb(10, 10, 10) 100%),
+    linear-gradient(to left, rgba(10, 10, 10, 0.85) 0%, rgba(10, 10, 10, 0) 16%),
     linear-gradient(90deg, rgba(10, 10, 10, 0.58) 0%, rgba(10, 10, 10, 0.24) 48%, rgba(10, 10, 10, 0) 80%);
 }
 @media screen and (max-width: 749px) {
   /* Am Handy liegt der Text mitten auf dem Foto: eine gleichmäßige leichte
      Schicht, so viel wie im Archiv, dazu der Auslauf nach unten. */
   .banner .banner__media::after {
-    background: linear-gradient(to bottom, rgba(10, 10, 10, 0) 62%, rgb(10, 10, 10) 100%),
+    background: linear-gradient(to bottom, rgba(10, 10, 10, 0.9) 0%, rgba(10, 10, 10, 0) 16%),
+      linear-gradient(to bottom, rgba(10, 10, 10, 0) 50%, rgb(10, 10, 10) 100%),
       linear-gradient(rgba(10, 10, 10, 0.3), rgba(10, 10, 10, 0.3));
   }
 }
@@ -1515,5 +1518,36 @@ a.link { color: rgb(var(--color-foreground)); text-underline-offset: 0.3em; }
 @media screen and (max-width: 749px) {
   .product-card-wrapper .card--standard .card__heading.specimen-card__title a {
     font-size: 1.6rem;
+  }
+}
+
+
+/* =====================================================================
+   BILDER LAUFEN IN DIE SEITE AUS
+   Fotos in Textabschnitten (Archiv-Teaser, Ueber mich) enden nicht als
+   Rechteck. Eine Maske (echte Transparenz, keine Hintergrundfarbe zum Raten)
+   blendet die Kante zum Text hin, oben und unten aus. Am Handy liegt das Bild
+   ueber dem Text und laeuft nach unten aus.
+   ===================================================================== */
+.image-with-text .image-with-text__media {
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 12%, #000 80%, transparent 100%);
+  mask-image: linear-gradient(to bottom, transparent 0, #000 12%, #000 80%, transparent 100%);
+}
+
+@media screen and (min-width: 750px) {
+  .image-with-text .image-with-text__media {
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 12%, #000 88%, transparent 100%),
+      linear-gradient(to right, transparent 0, #000 14%, #000 66%, transparent 100%);
+    -webkit-mask-composite: source-in;
+    mask-image: linear-gradient(to bottom, transparent 0, #000 12%, #000 88%, transparent 100%),
+      linear-gradient(to right, transparent 0, #000 14%, #000 66%, transparent 100%);
+    mask-composite: intersect;
+  }
+
+  .image-with-text__grid--reverse .image-with-text__media {
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 12%, #000 88%, transparent 100%),
+      linear-gradient(to left, transparent 0, #000 14%, #000 66%, transparent 100%);
+    mask-image: linear-gradient(to bottom, transparent 0, #000 12%, #000 88%, transparent 100%),
+      linear-gradient(to left, transparent 0, #000 14%, #000 66%, transparent 100%);
   }
 }

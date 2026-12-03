@@ -68,7 +68,14 @@
     object-position: {{ section.settings.image_position }};
   }
 
+  /* Das Foto läuft zum Text hin, nach oben und nach unten in die Seite aus. */
+  #PrivateArchive-{{ section.id }} .private-archive__media {
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 14%, #000 82%, transparent 100%);
+    mask-image: linear-gradient(to bottom, transparent 0, #000 14%, #000 82%, transparent 100%);
+  }
+
   #PrivateArchive-{{ section.id }} .private-archive__media--frame::after {
+    display: none;
     content: "";
     position: absolute;
     inset: 1.2rem;
@@ -150,6 +157,19 @@
 
     #PrivateArchive-{{ section.id }} .private-archive__media {
       min-height: 46rem;
+      -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 12%, #000 88%, transparent 100%),
+        linear-gradient(to right, transparent 0, #000 12%, #000 68%, transparent 100%);
+      -webkit-mask-composite: source-in;
+      mask-image: linear-gradient(to bottom, transparent 0, #000 12%, #000 88%, transparent 100%),
+        linear-gradient(to right, transparent 0, #000 12%, #000 68%, transparent 100%);
+      mask-composite: intersect;
+    }
+
+    #PrivateArchive-{{ section.id }} .private-archive__grid--text-first .private-archive__media {
+      -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 12%, #000 88%, transparent 100%),
+        linear-gradient(to left, transparent 0, #000 12%, #000 68%, transparent 100%);
+      mask-image: linear-gradient(to bottom, transparent 0, #000 12%, #000 88%, transparent 100%),
+        linear-gradient(to left, transparent 0, #000 12%, #000 68%, transparent 100%);
     }
 
     #PrivateArchive-{{ section.id }} .private-archive__content {

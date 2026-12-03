@@ -43,8 +43,19 @@
     assign image_laden = 'lazy'
   endif
   assign bild_alt = section.settings.bild.alt | default: '' | strip
+  assign foto_datei = 'etikett-foto.jpg'
+  assign foto_breite = 1100
+  assign foto_hoehe = 1833
+  if section.settings.kompakt
+    assign foto_datei = 'etikett-band.jpg'
+    assign foto_hoehe = 825
+  endif
   if bild_alt == blank
-    assign bild_alt = 'etikett_kopf.image_alt' | t
+    if section.settings.kompakt
+      assign bild_alt = 'etikett_kopf.band_alt' | t
+    else
+      assign bild_alt = 'etikett_kopf.image_alt' | t
+    endif
   endif
 -%}
 <div class="etikett-kopf{% if section.settings.kompakt %} etikett-kopf--kompakt{% endif %} color-{{ section.settings.color_scheme }} gradient section-{{ section.id }}-padding" data-testid="etikett-kopf">
@@ -79,9 +90,9 @@
           }}
         {%- else -%}
           <img
-            src="{{ 'etikett-foto.jpg' | asset_url }}"
-            width="1100"
-            height="1833"
+            src="{{ foto_datei | asset_url }}"
+            width="{{ foto_breite }}"
+            height="{{ foto_hoehe }}"
             alt="{{ bild_alt | escape }}"
             loading="{% if section.index > 2 %}lazy{% else %}eager{% endif %}"
           >
