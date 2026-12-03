@@ -53,6 +53,8 @@
   margin: 0;
   background: var(--tg-flaeche, #0b0b0d);
   border: 1px solid var(--tg-rand, rgba(236, 226, 204, 0.08));
+  border-radius: var(--media-radius, 14px);
+  overflow: hidden;
 }
 
 .etikett-galerie__bild img {

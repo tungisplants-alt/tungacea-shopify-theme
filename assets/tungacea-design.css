@@ -14,13 +14,15 @@
  *  3. "Weiter" ist eine Reihe ruhiger Kacheln statt einer schmalen Liste.
  */
 
-/* ---------- 1. Trennung (Startseite) ---------- */
+/* ---------- 1. Trennung (Startseite und Etikett-Seite) ---------- */
 
-.template-index #MainContent > .shopify-section {
+.template-index #MainContent > .shopify-section,
+.template-product-etikett #MainContent > .shopify-section {
   position: relative;
 }
 
-.template-index #MainContent > .shopify-section + .shopify-section::after {
+.template-index #MainContent > .shopify-section + .shopify-section::after,
+.template-product-etikett #MainContent > .shopify-section + .shopify-section::after {
   content: '';
   position: absolute;
   top: 0;

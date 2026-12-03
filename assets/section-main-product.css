@@ -1050,7 +1050,7 @@ a.product__text {
 }
 
 .thumbnail.global-media-settings img {
-  border-radius: 0;
+  border-radius: calc(var(--media-radius) - var(--media-border-width));
 }
 
 .thumbnail[aria-current] {

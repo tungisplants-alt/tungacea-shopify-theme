@@ -54,6 +54,8 @@
 .eb__gruppe {
   background: var(--eb-flaeche);
   border: 1px solid var(--eb-rand);
+  border-radius: var(--text-boxes-radius, 14px);
+  overflow: hidden;
 }
 
 /* ------------------------------------------------ Karte: eine Gattung */
@@ -294,6 +296,7 @@
    einen freien Platz zeigt. Er gehoert zu keiner Karte. */
 .eb__zeile-knopf--gattung {
   border: 1px dashed rgba(236, 226, 204, 0.3);
+  border-radius: var(--buttons-radius, 10px);
   margin-top: 0;
 }
 

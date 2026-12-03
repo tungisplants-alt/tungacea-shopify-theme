@@ -1410,7 +1410,7 @@ a.link { color: rgb(var(--color-foreground)); text-underline-offset: 0.3em; }
   flex: none;
   padding: 0 2rem;
   border: 0;
-  border-radius: 0;
+  border-radius: var(--buttons-radius, 10px);
   background: rgb(var(--tungacea-accent, 110, 28, 40));
   color: #ece2cc;
   font: inherit;

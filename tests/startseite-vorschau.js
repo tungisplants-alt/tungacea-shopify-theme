@@ -332,7 +332,7 @@ async function baueHtml(optionen) {
   return { html, teile: alle };
 }
 
-module.exports = { baueHtml, baueSeite, THEME, SCRATCH, SHOP_BILDER, FONT_DIR };
+module.exports = { baueHtml, baueSeite, THEME, SCRATCH, SHOP_BILDER, FONT_DIR, engine, globals, echterAbschnitt, schriftCss, schemaCss, wurzelCss, designCss, json };
 
 if (require.main === module) {
   baueHtml().then(({ html }) => {
