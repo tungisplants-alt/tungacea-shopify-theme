@@ -50,6 +50,9 @@ function pruefe(name, ok, info) { n++; if (!ok) { fehler++; console.log('FEHLER 
     pruefe('['+loc+'] Kopf: Knopf zum Konfigurator und vier Fakten', kopf.includes('href="#etikett-konfigurator"') && (kopf.match(/etikett-kopf__fakt"/g) || []).length === 4);
     const eigen = await engine.renderFile('etikett-kopf', { section: { id: 's1', settings: { heading: 'Eigene Zeile', bild: { src: '/mein.jpg', alt: 'Mein Bild' }, color_scheme: 'scheme-1' } } });
     pruefe('[' + loc + '] Eigener Text und Bild ersetzen die Standardwerte', eigen.includes('Eigene Zeile') && eigen.includes('/mein.jpg') && !eigen.includes('etikett-foto.jpg'));
+    const kompakt = await engine.renderFile('etikett-kopf', { section: { id: 's3', settings: { kompakt: true, color_scheme: 'scheme-1' } } });
+    pruefe('[' + loc + '] Kopf kompakt: keine Fakten, keine Bildunterschrift, Knopf bleibt', kompakt.includes('etikett-kopf--kompakt') && !kompakt.includes('etikett-kopf__fakt') && !kompakt.includes('etikett-kopf__bildtext') && kompakt.includes('etikett-kopf__knopf'));
+    pruefe('[' + loc + '] Kopf normal: nicht kompakt', !kopf.includes('etikett-kopf--kompakt') && kopf.includes('etikett-kopf__bildtext'));
     const galerie = await engine.renderFile('etikett-galerie', { section: { id: 's2', settings: { padding_top: 36, padding_bottom: 52, color_scheme: 'scheme-1' } } });
     pruefe('[' + loc + '] Galerie: vier Fotos mit Alt-Text, ohne <h1>', (galerie.match(/etikett-galerie-[1-4]\.jpg/g) || []).length === 4 && (galerie.match(/alt="[^"]{20,}"/g) || []).length === 4 && !/<h1/.test(galerie) && !galerie.includes('translation missing'));
     pruefe('[' + loc + '] Galerie: Text uebersetzt', loc === 'de' ? galerie.includes('Das Etikett im Topf') : galerie.includes('The label in the pot'));

@@ -47,7 +47,7 @@
     assign bild_alt = 'etikett_kopf.image_alt' | t
   endif
 -%}
-<div class="etikett-kopf color-{{ section.settings.color_scheme }} gradient section-{{ section.id }}-padding" data-testid="etikett-kopf">
+<div class="etikett-kopf{% if section.settings.kompakt %} etikett-kopf--kompakt{% endif %} color-{{ section.settings.color_scheme }} gradient section-{{ section.id }}-padding" data-testid="etikett-kopf">
   <div class="page-width">
     <div class="etikett-kopf__raster">
       <header class="etikett-kopf__text">
@@ -55,6 +55,7 @@
         <h2 class="etikett-kopf__heading">{{ heading }}</h2>
         <p class="etikett-kopf__lead">{{ lead }}</p>
         <a class="etikett-kopf__knopf" href="{{ section.settings.knopf_link | default: '#etikett-konfigurator' }}">{{ 'etikett_kopf.cta' | t }}</a>
+        {%- unless section.settings.kompakt -%}
         <dl class="etikett-kopf__fakten">
           {%- for k in (1..4) -%}
             {%- liquid
@@ -67,6 +68,7 @@
             </div>
           {%- endfor -%}
         </dl>
+        {%- endunless -%}
       </header>
       <figure class="etikett-kopf__foto">
         {%- if section.settings.bild != blank -%}
@@ -84,7 +86,9 @@
             loading="{% if section.index > 2 %}lazy{% else %}eager{% endif %}"
           >
         {%- endif -%}
-        <figcaption class="etikett-kopf__bildtext">{{ 'etikett_kopf.caption' | t }}</figcaption>
+        {%- unless section.settings.kompakt -%}
+          <figcaption class="etikett-kopf__bildtext">{{ 'etikett_kopf.caption' | t }}</figcaption>
+        {%- endunless -%}
       </figure>
     </div>
   </div>
@@ -101,6 +105,7 @@
     { "type": "textarea", "id": "lead", "label": "Satz darunter", "info": "Leer lassen: Dann wird übersetzt." },
     { "type": "image_picker", "id": "bild", "label": "Foto", "info": "Leer lassen: Das mitgelieferte Foto vom Etikett." },
     { "type": "url", "id": "knopf_link", "label": "Link des Knopfes", "info": "Leer lassen: Springt zum Konfigurator auf der Etikett-Seite. Auf anderen Seiten hierher den Link zur Etikett-Seite setzen." },
+    { "type": "checkbox", "id": "kompakt", "label": "Kompakt (für die Startseite)", "info": "Blendet die vier Fakten und die Bildunterschrift aus und macht das Foto kleiner.", "default": false },
     { "type": "color_scheme", "id": "color_scheme", "label": "Farbschema", "default": "scheme-1" },
     { "type": "range", "id": "padding_top", "min": 0, "max": 100, "step": 4, "unit": "px", "label": "Abstand oben", "default": 32 },
     { "type": "range", "id": "padding_bottom", "min": 0, "max": 100, "step": 4, "unit": "px", "label": "Abstand unten", "default": 8 }

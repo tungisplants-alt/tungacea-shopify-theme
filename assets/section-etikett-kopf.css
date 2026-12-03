@@ -137,3 +137,22 @@
     border-top: 0;
   }
 }
+
+/* Kompakt (Startseite): kein Faktenblock, kleineres Foto, Text und Foto auf einer Hoehe. */
+.etikett-kopf--kompakt .etikett-kopf__heading {
+  font-size: clamp(3rem, 6vw, 4.4rem);
+}
+
+.etikett-kopf--kompakt .etikett-kopf__foto img {
+  max-height: 34rem;
+}
+
+@media screen and (min-width: 750px) {
+  .etikett-kopf--kompakt .etikett-kopf__raster {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 26rem);
+  }
+
+  .etikett-kopf--kompakt .etikett-kopf__foto img {
+    max-height: 40rem;
+  }
+}
