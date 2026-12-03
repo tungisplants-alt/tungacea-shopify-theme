@@ -52,8 +52,8 @@
 /* --------------------------------------------------------------- Karte */
 .eb__karte,
 .eb__gruppe {
-  background: var(--eb-flaeche);
-  border: 1px solid var(--eb-rand);
+  background: rgba(236, 226, 204, 0.04);
+  border: 0;
   border-radius: var(--text-boxes-radius, 14px);
   overflow: hidden;
 }
@@ -70,7 +70,6 @@
   min-height: 6.4rem;
   padding: 0.8rem var(--eb-innen) 0.8rem var(--eb-innen);
   background: var(--eb-kopfband);
-  border-bottom: 1px solid var(--eb-rand);
 }
 
 .eb__gattung-feld {
@@ -145,14 +144,9 @@
   font-variant-numeric: tabular-nums;
 }
 
+/* Zwischen den Namen steht keine Linie: die Zeilen sind hoch genug, die Nummern halten sie auseinander. */
 .eb__zeile + .eb__zeile::after {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 4.8rem;
-  right: 0;
-  height: 1px;
-  background: var(--eb-linie);
+  content: none;
 }
 
 .eb__zeile:focus-within {
@@ -255,7 +249,6 @@
   min-height: var(--eb-zeile);
   padding: 0 var(--eb-innen);
   border: 0;
-  border-top: 1px solid var(--eb-rand);
   background: transparent;
   color: var(--eb-leise);
   font-family: var(--font-body-family);
@@ -312,7 +305,7 @@
 /* Eine weitere Gattung: ein leerer Platz mit gestrichelter Kontur, so wie man
    einen freien Platz zeigt. Er gehoert zu keiner Karte. */
 .eb__zeile-knopf--gattung {
-  border: 1px dashed rgba(236, 226, 204, 0.3);
+  border: 1px dashed rgba(236, 226, 204, 0.22);
   border-radius: var(--buttons-radius, 10px);
   margin-top: 0;
 }
@@ -380,26 +373,22 @@
   display: grid;
   grid-auto-flow: column;
   grid-auto-columns: 1fr;
-  border-bottom: 1px solid var(--eb-rand);
+  gap: 0.4rem;
+  padding: 0.6rem;
 }
 
 .eb__wahl-knopf {
   min-height: var(--eb-zeile);
   padding: 0.4rem 0.8rem;
   border: 0;
-  border-bottom: 2px solid transparent;
-  margin-bottom: -1px;
+  border-radius: 8px;
   background: transparent;
   color: var(--eb-leise);
   font-family: var(--font-body-family);
   font-size: 1.4rem;
   letter-spacing: 0.04em;
   cursor: pointer;
-  transition: color 0.18s ease, border-color 0.18s ease;
-}
-
-.eb__wahl-knopf + .eb__wahl-knopf {
-  border-left: 1px solid var(--eb-linie);
+  transition: color 0.18s ease, background-color 0.18s ease;
 }
 
 .eb__wahl-knopf:hover {
@@ -408,7 +397,7 @@
 
 .eb__wahl-knopf.ist-aktiv {
   color: var(--eb-text);
-  border-bottom-color: var(--eb-text);
+  background: rgba(236, 226, 204, 0.09);
 }
 
 .eb__wahl-knopf:focus-visible {
@@ -458,7 +447,6 @@
 .eb__logo-weg {
   margin-top: 1.6rem;
   padding: 0;
-  border-top: 1px solid var(--eb-rand);
   color: var(--eb-text);
 }
 
@@ -517,10 +505,10 @@
   display: grid;
   grid-auto-flow: column;
   grid-auto-columns: 1fr;
+  gap: 0.8rem;
   list-style: none;
   margin: 0;
-  padding: 0;
-  border-top: 1px solid var(--eb-rand);
+  padding: 0 0.8rem 0.8rem;
 }
 
 .eb__stufe {
@@ -530,12 +518,9 @@
   align-items: center;
   padding: 1.2rem 0.4rem 1.1rem;
   color: var(--eb-leise);
-  border-bottom: 2px solid transparent;
-  transition: color 0.18s ease, border-color 0.18s ease;
-}
-
-.eb__stufe + .eb__stufe {
-  border-left: 1px solid var(--eb-linie);
+  background: rgba(236, 226, 204, 0.04);
+  border-radius: 10px;
+  transition: color 0.18s ease, background-color 0.18s ease;
 }
 
 .eb__stufe-menge {
@@ -551,13 +536,12 @@
 
 .eb__stufe.ist-aktiv {
   color: var(--eb-text);
-  border-bottom-color: var(--eb-text);
+  background: rgba(236, 226, 204, 0.1);
 }
 
 .eb__tipp--staffel {
   margin: 0;
-  padding: 1.2rem var(--eb-innen);
-  border-top: 1px solid var(--eb-rand);
+  padding: 0.4rem var(--eb-innen) 1.4rem;
 }
 
 .eb__tipp--staffel[hidden] {
@@ -623,7 +607,6 @@
   gap: 0.8rem;
   min-height: var(--eb-zeile);
   padding: 0 var(--eb-innen) 0 0.8rem;
-  border-top: 1px solid var(--eb-linie);
 }
 
 .eb__streifen-knopf {

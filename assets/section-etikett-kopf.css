@@ -66,19 +66,15 @@
 .etikett-kopf__fakten {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0;
+  gap: 0.4rem 2.4rem;
   margin: 3rem 0 0;
-  padding: 0;
-  border-top: 1px solid var(--tg-linie, rgba(236, 226, 204, 0.14));
-  border-bottom: 1px solid var(--tg-linie, rgba(236, 226, 204, 0.14));
+  padding: 1rem 2rem;
+  background: rgba(236, 226, 204, 0.035);
+  border-radius: 14px;
 }
 
 .etikett-kopf__fakt {
   padding: 1.3rem 0;
-}
-
-.etikett-kopf__fakt:nth-child(n + 3) {
-  border-top: 1px solid var(--tg-linie, rgba(236, 226, 204, 0.14));
 }
 
 .etikett-kopf__fakten dt {
@@ -154,9 +150,6 @@
     column-gap: 2rem;
   }
 
-  .etikett-kopf__fakt:nth-child(n + 3) {
-    border-top: 0;
-  }
 }
 
 /* Kompakt (Startseite): kein Faktenblock, kleinere Ueberschrift, breites Foto
@@ -247,10 +240,6 @@
 
   .etikett-kopf:not(.etikett-kopf--kompakt) .etikett-kopf__fakt {
     padding: 0.9rem 0;
-  }
-
-  .etikett-kopf:not(.etikett-kopf--kompakt) .etikett-kopf__fakt + .etikett-kopf__fakt {
-    border-top: 1px solid var(--tg-linie, rgba(236, 226, 204, 0.14));
   }
 
   .etikett-kopf:not(.etikett-kopf--kompakt) .etikett-kopf__fakten dd {

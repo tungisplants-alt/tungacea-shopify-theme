@@ -14,15 +14,15 @@
  *  3. "Weiter" ist eine Reihe ruhiger Kacheln statt einer schmalen Liste.
  */
 
-/* ---------- 1. Trennung (Startseite und Etikett-Seite) ---------- */
+/* ---------- 1. Trennung (Startseite; auf der Etikett-Seite nur über "Gut zu wissen") ---------- */
 
 .template-index #MainContent > .shopify-section,
-.template-product-etikett #MainContent > .shopify-section {
+.template-product-etikett #shopify-section-wissen {
   position: relative;
 }
 
 .template-index #MainContent > .shopify-section + .shopify-section::after,
-.template-product-etikett #MainContent > .shopify-section + .shopify-section::after {
+.template-product-etikett #shopify-section-wissen::after {
   content: '';
   position: absolute;
   top: 0;
@@ -129,4 +129,38 @@
     border-color: rgba(236, 226, 204, 0.22);
     background: rgba(236, 226, 204, 0.04);
   }
+}
+
+
+/* ---------- 5. Etikett-Seite: wenige Linien ----------
+   Gegliedert wird über Abstand und zwei Flächenstufen (Seite, Karte 0,04,
+   aktiv 0,08–0,10). Übrig bleiben: die rote Linie vor der kleinen Zeile im Kopf,
+   die gestrichelte Kontur bei "Weitere Gattung", die Linien zwischen den
+   Klappen in "Gut zu wissen" und die Linie über diesem Abschnitt. Dazu die
+   Linien, die etwas bedienen: Fokus, Fehler, Knopfrand. */
+.template-product-etikett .pg.pg--wissen {
+  border: 0;
+  background: rgba(236, 226, 204, 0.04);
+  border-radius: 14px;
+  overflow: hidden;
+  --pg-linie: rgba(236, 226, 204, 0.05);
+}
+
+.template-product-etikett .pg.pg--wissen .produkt-klappe {
+  border-bottom: 0;
+}
+
+.template-product-etikett .etikett-fakten__zeile {
+  border-top: 0;
+  padding: 1.2rem 0;
+}
+
+.template-product-etikett .etikett-fakten__zeile:first-child {
+  padding-top: 0.4rem;
+}
+
+.template-product-etikett .pg.pg--wissen .produkt-klappe__toggle {
+  min-height: 6.4rem;
+  padding-top: 1.2rem;
+  padding-bottom: 1.2rem;
 }
