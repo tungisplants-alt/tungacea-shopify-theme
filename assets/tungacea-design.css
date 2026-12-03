@@ -450,3 +450,37 @@ body .tungacea-header .menu-drawer__navigation > .menu-drawer__menu > li,
 body .tungacea-header .tungacea-drawer__eyebrow {
   border-bottom: 0;
 }
+
+/* ---------- 8. Rundungen überall, wo noch eine Ecke stand ----------
+   Knöpfe, Felder und Auswahlen 10 px, Panels und Dialoge 14 px. Ausgenommen sind
+   Bilder, die bis zum Rand laufen, und Sheets, die unten am Bildschirm kleben. */
+body .whatsapp-contact__toggle,
+body .whatsapp-contact__option,
+body .whatsapp-contact__field,
+body .whatsapp-contact__status,
+body .whatsapp-contact__send,
+body .contact .contact__whatsapp,
+body .nachzucht__eingabe,
+body .facet-filters__field .select__select,
+body .mobile-facets__sort .select__select,
+body .facet-filters__sort,
+body .tungacea-footer .tungacea-footer__locform .disclosure__button,
+body .tungacea-footer .tungacea-footer__locform .localization-form__select,
+body .tungacea-lang .tungacea-lang__button,
+body .password-main .newsletter-form .field__input,
+body .tungacea-catalogue span.active-facets__button-inner,
+body #shopify-pc__banner__btn-accept,
+body #shopify-pc__banner__btn-decline,
+body #shopify-pc__banner__btn-manage-prefs,
+body #shopify-pc__prefs__header-accept,
+body #shopify-pc__prefs__header-decline,
+body #shopify-pc__prefs__header-save {
+  border-radius: 10px;
+}
+
+body .whatsapp-contact__panel,
+body .tungacea-lang .tungacea-lang__panel,
+body #shopify-pc__banner.shopify-pc__banner__dialog,
+body #shopify-pc__prefs__dialog {
+  border-radius: 14px;
+}
