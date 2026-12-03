@@ -217,6 +217,20 @@
   font-size: clamp(3.2rem, 5vw, 5.8rem);
 }
 
+/* Luft ums Zitat: 120 px am Desktop, 90 px am Handy. Steht hier und nicht nur in der
+   Vorlage, weil Werte aus dem Theme-Editor die Vorlage überschreiben können. */
+.template-index #shopify-section-brand_statement .rich-text {
+  padding-top: 90px;
+  padding-bottom: 90px;
+}
+
+@media screen and (min-width: 750px) {
+  .template-index #shopify-section-brand_statement .rich-text {
+    padding-top: 120px;
+    padding-bottom: 120px;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   * {
     scroll-behavior: auto !important;
