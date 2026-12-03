@@ -69,7 +69,7 @@
   font-family: var(--font-body-family);
   text-transform: uppercase;
   letter-spacing: 0.18em;
-  font-size: 1.15rem;
+  font-size: 1.2rem;
   position: relative;
   transition: color 0.35s var(--pa-ease);
 }
@@ -152,7 +152,7 @@
   margin: 0 0 1.6rem;
   text-transform: uppercase;
   letter-spacing: 0.22em;
-  font-size: 1.05rem;
+  font-size: 1.2rem;
   color: var(--pa-muted);
 }
 
@@ -198,7 +198,7 @@
   margin: 0;
   text-transform: uppercase;
   letter-spacing: 0.14em;
-  font-size: 1.05rem;
+  font-size: 1.2rem;
   color: var(--pa-muted);
 }
 
@@ -235,7 +235,7 @@
   color: rgb(var(--color-foreground));
   text-transform: uppercase;
   letter-spacing: 0.18em;
-  font-size: 1.1rem;
+  font-size: 1.2rem;
 }
 
 .private-archive__documentation-summary::-webkit-details-marker {
@@ -293,7 +293,7 @@
   margin: 0 0 0.8rem;
   text-transform: uppercase;
   letter-spacing: 0.14em;
-  font-size: 1.05rem;
+  font-size: 1.2rem;
 }
 
 .private-archive__notes {
@@ -313,7 +313,7 @@
   margin-top: 2.2rem;
   text-transform: uppercase;
   letter-spacing: 0.18em;
-  font-size: 1.15rem;
+  font-size: 1.2rem;
   color: rgb(var(--color-foreground));
   text-underline-offset: 0.5rem;
   text-decoration-color: rgba(var(--pa-accent), 0.9);

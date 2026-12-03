@@ -11,7 +11,7 @@
  *  2. Rundungen kommen aus den Theme-Einstellungen (Knöpfe und Eingaben 10 px,
  *     Karten und Bilder 14 px). Hier steht nur, was die Einstellungen nicht
  *     erreichen.
- *  3. "Weiter" ist eine Reihe ruhiger Kacheln statt einer schmalen Liste.
+ *  3. "Weiter" ist eine Fläche mit vier Zeilen; zweite Wege sind Textlinks.
  */
 
 /* ---------- 1. Trennung (Startseite; auf der Etikett-Seite nur über "Gut zu wissen") ---------- */
@@ -52,16 +52,10 @@
   background: rgba(10, 10, 10, 0.3);
 }
 
-/* ---------- 3. Zitat ---------- */
-
-.template-index #shopify-section-brand_statement .rich-text__heading {
-  max-width: 24ch;
-  font-size: clamp(3rem, 4.6vw, 5.2rem);
-  line-height: 1.2;
-}
-
-/* ---------- 4. "Weiter": Kacheln ---------- */
-
+/* ---------- 4. "Weiter": vier ruhige Zeilen auf einer Fläche ----------
+   Keine Kacheln und keine Linien dazwischen: Titel in Cormorant, kleine Zeile
+   darunter, rechts der Pfeil. Jede Zeile ist mindestens 64 px hoch und ganz
+   antippbar. */
 .template-index .page-info__inner {
   max-width: none;
 }
@@ -75,18 +69,11 @@
 }
 
 .template-index .page-info__karte--links {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1.2rem;
-  background: none;
+  max-width: 72rem;
+  overflow: hidden;
   border: 0;
-}
-
-@media screen and (min-width: 990px) {
-  .template-index .page-info__karte--links {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 1.4rem;
-  }
+  border-radius: 14px;
+  background: rgba(236, 226, 204, 0.04);
 }
 
 .template-index .page-info__karte--links > li + li > .page-info__zeile::before {
@@ -94,43 +81,138 @@
 }
 
 .template-index .page-info__zeile--link {
-  flex-direction: column;
-  align-items: flex-start;
-  justify-content: flex-end;
-  min-height: 13rem;
-  height: 100%;
-  padding: 2rem;
-  border: 1px solid var(--tg-rand, rgba(236, 226, 204, 0.09));
-  border-radius: 1.4rem;
-  background: rgba(236, 226, 204, 0.02);
-  transition: border-color 0.3s ease, background-color 0.3s ease;
-}
-
-.template-index .page-info__zeile--link .page-info__pfeil {
-  position: absolute;
-  top: 1.6rem;
-  right: 1.8rem;
+  min-height: 6.4rem;
+  padding: 1.4rem 2rem;
+  transition: background-color 0.3s ease;
 }
 
 .template-index .page-info__titel {
   display: block;
   font-family: var(--font-heading-family);
-  font-size: 2.2rem;
+  font-size: 2.4rem;
   line-height: 1.15;
 }
 
 .template-index .page-info__beschreibung {
   display: block;
-  margin-top: 0.4rem;
+  margin-top: 0.3rem;
+  font-size: 1.3rem;
 }
 
 @media (hover: hover) {
   .template-index .page-info__zeile--link:hover {
-    border-color: rgba(236, 226, 204, 0.22);
-    background: rgba(236, 226, 204, 0.04);
+    background: rgba(236, 226, 204, 0.07);
   }
 }
 
+/* ---------- 4b. Zweite Wege: Textlink mit großer Tippfläche ----------
+   Höchstens ein gefüllter Knopf pro Bildschirm. Alles andere ist ein Textlink
+   mit roter Linie unter dem Text. Die Linie sitzt direkt unter der Schrift, die
+   Tippfläche ist trotzdem mindestens 44 px hoch. */
+.banner .button--secondary,
+.private-archive .button--secondary,
+.etikett-kopf__knopf,
+.image-with-text .button--secondary,
+.specimen-passport__mother-link,
+.produkt-klappe__link,
+.care-guide__button {
+  display: inline-flex !important;
+  align-items: center;
+  gap: 0.6rem;
+  min-width: 0 !important;
+  min-height: 4.4rem !important;
+  margin-top: 0.4rem;
+  padding: 0.9rem 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  background: linear-gradient(rgb(var(--tungacea-accent-bright, 177, 61, 76)), rgb(var(--tungacea-accent-bright, 177, 61, 76))) no-repeat 0 calc(100% - 1rem) / 100% 1px !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+  color: #ece2cc !important;
+  font-family: var(--font-body-family);
+  font-size: 1.2rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-decoration: none !important;
+  line-height: 1.4;
+}
+
+.banner .button--secondary::before,
+.banner .button--secondary::after,
+.private-archive .button--secondary::before,
+.private-archive .button--secondary::after {
+  box-shadow: none !important;
+}
+
+.banner .button--secondary::after,
+.private-archive .button--secondary::after,
+.etikett-kopf__knopf::after {
+  content: '\203A' !important;
+  position: static !important;
+  inset: auto !important;
+  display: inline !important;
+  width: auto !important;
+  height: auto !important;
+  margin: 0;
+  border: 0 !important;
+  font-size: 1.6rem;
+  line-height: 1;
+  letter-spacing: 0;
+  color: rgb(var(--tungacea-accent-text, 204, 96, 112));
+}
+
+@media (hover: hover) {
+  .banner .button--secondary:hover,
+  .private-archive .button--secondary:hover,
+  .etikett-kopf__knopf:hover {
+    background-color: transparent !important;
+    color: #fff !important;
+  }
+}
+
+/* Banner: Haupt- und Textlink stehen in einer Reihe, der Textlink mit Abstand. */
+.banner__buttons {
+  align-items: center;
+  gap: 1rem 3rem;
+}
+
+/* ---------- 4c. Lesbarkeit ----------
+   Kleine Schrift nie unter 12 px und nie blasser als 0,70 Deckkraft.
+   Sichtbarer Fokusring auf allem, was man bedienen kann. */
+:where(a, button, summary, input, select, textarea, [tabindex]):focus-visible {
+  outline: 2px solid rgb(var(--tungacea-accent-text, 204, 96, 112));
+  outline-offset: 2px;
+}
+
+.nachzucht__eingabe::placeholder,
+.field__input::placeholder {
+  color: rgba(210, 198, 173, 0.7);
+}
+
+/* Eingabefelder: dünner Rand, damit das Feld auch ohne Fläche erkennbar ist
+   (Kontrast 3:1 gegenüber dem Hintergrund). */
+.field__input,
+.select__select {
+  box-shadow: inset 0 0 0 1px rgba(236, 226, 204, 0.4);
+}
+
+/* Sammlerzugang: der Rand sitzt schon am Rahmen um Feld und Knopf, nur etwas kräftiger. */
+.collector-access__field {
+  border-color: rgba(236, 226, 204, 0.4);
+}
+
+/* ---------- 4d. Zitat: größer, mit Luft ---------- */
+.template-index #shopify-section-brand_statement .rich-text__heading {
+  max-width: 22ch;
+  font-size: clamp(3.2rem, 5vw, 5.8rem);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    scroll-behavior: auto !important;
+  }
+}
 
 /* ---------- 5. Etikett-Seite: wenige Linien ----------
    Gegliedert wird über Abstand und zwei Flächenstufen (Seite, Karte 0,04,

@@ -82,7 +82,7 @@
 }
 
 .eb__gattung-label {
-  font-size: 1rem;
+  font-size: 1.2rem;
   letter-spacing: 0.16em;
   text-transform: uppercase;
   color: var(--eb-leise);
