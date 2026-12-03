@@ -776,7 +776,10 @@
       </div>
 
       {% render 'product-media-modal', variant_images: variant_images %}
-      {%- render 'kauf-leiste', product: product, section_id: section.id -%}
+      {%- comment -%} Auf der Etikett-Seite keine feste Leiste: Eingaben, Fehlermeldungen und Tastatur sind dort wichtiger. {%- endcomment -%}
+      {%- unless template.suffix == 'etikett' -%}
+        {%- render 'kauf-leiste', product: product, section_id: section.id -%}
+      {%- endunless -%}
 
       {% assign popups = section.blocks | where: 'type', 'popup' %}
       {%- for block in popups -%}

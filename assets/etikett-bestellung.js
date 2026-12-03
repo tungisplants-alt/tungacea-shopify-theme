@@ -345,7 +345,8 @@
 
     var gesamt = imKorb + n;
     var wort = n === 1 ? d.wortEins : d.wortMehr;
-    zaehler.textContent = n + ' ' + wort;
+    // Ohne Namen steht hier der Einstiegspreis statt "0 Etiketten".
+    zaehler.textContent = n > 0 || !d.tAb ? n + ' ' + wort : d.tAb;
     if (n > 0) {
       var sp = stueckpreis(gesamt);
       betrag.textContent = euro(sp * n);

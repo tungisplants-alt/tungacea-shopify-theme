@@ -241,6 +241,7 @@
         "remove_group": "Gattung entfernen",
         "paste_hint": "Tipp: Füge eine ganze Liste ein, jede Zeile wird ein Etikett. Ein Name hat Platz für zwei Zeilen.",
         "price_title": "Preis",
+        "price_from": "ab {{ preis }}",
         "each": "pro Etikett",
         "tier_first": "1–{{ bis }}",
         "tier_from": "ab {{ menge }}",

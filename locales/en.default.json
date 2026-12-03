@@ -250,6 +250,7 @@
         "remove_group": "Remove genus",
         "paste_hint": "Tip: Paste a whole list, every line becomes one label. A name has room for two lines.",
         "price_title": "Price",
+        "price_from": "from {{ preis }}",
         "each": "each",
         "tier_first": "1–{{ bis }}",
         "tier_from": "{{ menge }}+",

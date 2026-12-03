@@ -281,3 +281,11 @@
 .template-product-etikett .product-form__buttons {
   max-width: none;
 }
+
+/* ---------- 6. Lieferzeit unter dem Knopf (Etikett-Seite) ---------- */
+.kauf-vertrauen--etikett {
+  margin: 0;
+  padding: 1.2rem 0 0.4rem;
+  font-size: 1.3rem;
+  color: rgba(210, 198, 173, 0.88);
+}

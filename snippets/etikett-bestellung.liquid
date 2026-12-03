@@ -50,6 +50,7 @@
 
 {%- liquid
   assign preis = product.selected_or_first_available_variant.price
+  assign preis_text = preis | money | replace: '€', ' €'
   assign variante_id = product.selected_or_first_available_variant.id
 
   assign gattung = block.settings.gattung | default: '' | strip
@@ -148,6 +149,7 @@
   data-t-gruppe-weg="{{ 'products.product.etikett_bestellung.remove_group' | t | escape }}"
   data-t-naechste="{{ 'products.product.etikett_bestellung.next_tier' | t | escape }}"
   data-t-im-korb="{{ 'products.product.etikett_bestellung.in_cart' | t | escape }}"
+  data-t-ab="{{ 'products.product.etikett_bestellung.price_from' | t: preis: preis_text | escape }}"
   data-t-pro="{{ 'products.product.etikett_bestellung.each' | t | escape }}"
   data-t-fehler-namen="{{ 'products.product.etikett_bestellung.error_names' | t | escape }}"
   data-t-fehler-gattung="{{ 'products.product.etikett_bestellung.error_genus' | t | escape }}"

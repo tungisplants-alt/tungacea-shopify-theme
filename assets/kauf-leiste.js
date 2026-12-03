@@ -43,7 +43,7 @@
     var t = textVon(echt);
     if (t) knopf.textContent = t;
     knopf.disabled = echt.disabled;
-    var zeigen = vorbei && !echt.disabled;
+    var zeigen = vorbei && !echt.disabled && !tippt;
     if (zeigen) {
       leiste.hidden = false;
       /* Ein Bild spaeter einblenden, damit die Eigenschaft sich aendert. */
@@ -69,6 +69,19 @@
   } else {
     return;
   }
+
+  /* Solange ein Eingabefeld Fokus hat (Bildschirmtastatur), bleibt die Leiste
+     weg: Sie springt sonst mit der Tastatur hoch und verdeckt das Feld. */
+  var tippt = false;
+  function feldFokus(e) {
+    var t = e.target;
+    var feld = t && /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName) && t.type !== 'checkbox' && t.type !== 'radio' && t.type !== 'button' && t.type !== 'submit';
+    if (!feld) return;
+    tippt = e.type === 'focusin';
+    abgleichen();
+  }
+  document.addEventListener('focusin', feldFokus);
+  document.addEventListener('focusout', feldFokus);
 
   knopf.addEventListener('click', function () {
     if (!echt.disabled) echt.click();
