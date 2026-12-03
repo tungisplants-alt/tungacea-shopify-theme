@@ -320,8 +320,7 @@
 
 /* Die gemeinsamen Farbstufen der Karten, nur innerhalb dieser Seiten. */
 .template-product #MainContent,
-.template-page-pflegeguide #MainContent,
-.template-page-archive #MainContent {
+.template-page #MainContent {
   --tg-rand: transparent;
   --tg-flaeche: rgba(236, 226, 204, 0.04);
   --tg-band: rgba(236, 226, 204, 0.05);
@@ -412,4 +411,42 @@ body .related-products .product-card-wrapper {
   border: 0;
   border-radius: 14px;
   background: rgba(236, 226, 204, 0.04);
+}
+
+/* Karten "Auf einen Blick" und "Weiter" auf allen Seiten, Kontaktkarte */
+body .page-info__karte,
+body .contact__karte {
+  border: 0;
+  border-radius: 14px;
+  overflow: hidden;
+  background: rgba(236, 226, 204, 0.04);
+}
+
+body .contact__karte {
+  margin-bottom: 2.4rem;
+}
+
+/* Fuß: keine Linien zwischen den Gruppen, nur eine leise über der Leiste ganz unten */
+body .tungacea-footer .tungacea-footer__group {
+  border-top: 0;
+}
+
+body .tungacea-footer .tungacea-footer__utility {
+  border-top-color: rgba(236, 226, 204, 0.07);
+}
+
+/* Warenkorb: Meilenstein und Rabattcode ohne Trennlinie, das Feld mit lesbarem Rand */
+body .meilenstein,
+body .rabattcode {
+  border-bottom: 0;
+}
+
+body .rabattcode__feld {
+  border-color: rgba(236, 226, 204, 0.4);
+}
+
+/* Handy-Menü: Zeilen ohne Linien, Abstand und Schriftgröße tragen die Gliederung */
+body .tungacea-header .menu-drawer__navigation > .menu-drawer__menu > li,
+body .tungacea-header .tungacea-drawer__eyebrow {
+  border-bottom: 0;
 }

@@ -22,9 +22,13 @@ async function pflegeguide() {
   return { name: 'pflegeguide', klasse: 'template-page template-page-pflegeguide', css: ['component-care-guide.css'], html };
 }
 
-async function kollektion() {
-  const kopf = await V.baueTeile ? '' : '';
-  return null;
+// Alle Abschnitte einer Seiten-Vorlage nacheinander (echtes Liquid).
+async function vorlage(datei, name, suffix) {
+  const v = json('templates/' + datei + '.json');
+  let html = '';
+  let nr = 0;
+  for (const id of v.order) { nr++; html += await echterAbschnitt(id, v.sections[id], nr); }
+  return { name, klasse: 'template-page template-page-' + suffix, css: [], html };
 }
 
 function seite(t) {
@@ -37,7 +41,7 @@ function seite(t) {
 
 (async () => {
   fs.mkdirSync(AUS, { recursive: true });
-  const teile = [await pflegeguide()].filter(Boolean);
+  const teile = [await pflegeguide(), await vorlage('page.contact', 'kontakt', 'contact'), await vorlage('page.about', 'ueber-mich', 'about')];
   const ref = {};
   const srv = http.createServer((req, res) => {
     const rel = decodeURIComponent(req.url.split('?')[0]);
