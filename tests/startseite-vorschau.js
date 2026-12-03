@@ -306,6 +306,14 @@ async function baueSeite() {
   return teile;
 }
 
+// Gestaltungs-Schicht: Standard ist die ausgelieferte assets/tungacea-design.css.
+// Mit DESIGN_CSS=/pfad/zur/datei.css wird stattdessen diese Datei eingebettet
+// (Vergleich von Varianten, ohne das Theme anzufassen).
+function designCss() {
+  if (process.env.DESIGN_CSS) return '<style>' + fs.readFileSync(process.env.DESIGN_CSS, 'utf8') + '</style>';
+  return '<link rel="stylesheet" href="/assets/tungacea-design.css">';
+}
+
 async function baueHtml(optionen) {
   const o = Object.assign({ mitKollektion: false, mitArchiv: false }, optionen);
   const teile = await baueSeite();
@@ -316,7 +324,7 @@ async function baueHtml(optionen) {
   const html = '<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">' +
     '<title>Startseite (lokale Vorschau)</title>' +
     '<style>' + schriftCss() + '\n' + wurzelCss() + schemaCss() + '</style>' +
-    '<link rel="stylesheet" href="/assets/base.css"><link rel="stylesheet" href="/assets/tungacea.css"><link rel="stylesheet" href="/assets/tungacea-design.css">' +
+    '<link rel="stylesheet" href="/assets/base.css"><link rel="stylesheet" href="/assets/tungacea.css">' + designCss() +
     '</head><body class="gradient template-index color-scheme-1">' +
     '<main id="MainContent" class="content-for-layout focus-none" role="main" tabindex="-1">' +
     alle.map((t) => '<!-- ' + t.nr + ' ' + t.id + ' (' + t.type + ') -->\n' + t.html).join('\n') +

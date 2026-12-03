@@ -1,41 +1,25 @@
 /*
- * Tungacea — Gestaltung "Galerie, weich".
+ * Tungacea — Gestaltung der Startseite, leise.
  *
- * Diese Datei liegt über tungacea.css und enthält nur die Schicht, die das Theme
- * von einer Liste dunkler Blöcke zu einer Seite macht, die man durchwandert:
+ * Liegt über tungacea.css. Haltung wie der Rest der Seite: dunkle Galerie,
+ * Trennung durch Abstand, Weinrot nur als flache Fläche oder dünne Linie, keine
+ * Scheine, keine farbigen Schatten, keine Anhebung. Bewegt wird nur das Bild
+ * (Zoom in den Karten, in tungacea.css).
  *
- *  1. Abschnitte sind sichtbar getrennt, ohne wirklich getrennt zu sein: eine
- *     Haarlinie, die zur Mitte hin weinrot wird, und ein weicher Schein darunter.
- *     Alle Abschnitte haben denselben Abstand (Einstellung in der Vorlage).
- *  2. Weiche Formen statt Kanten. Die Radien kommen aus den Theme-Einstellungen
- *     (Theme-Einstellungen -> Knöpfe, Eingaben, Karten, Medien); hier stehen nur
- *     Dinge, die diese Einstellungen nicht erreichen.
- *  3. Kleine Details: Scroll-Hinweis im Banner, Knöpfe mit Schein und Anhebung,
- *     "Weiter"-Karten als Kacheln mit Pfeilknopf, Zitat mit Lichtschein.
- *
- * Alles, was Bewegung enthält, steht unter prefers-reduced-motion: no-preference.
+ *  1. Zwischen den Abschnitten steht dieselbe Lücke (Einstellung in der Vorlage)
+ *     und eine sehr schwache Haarlinie über die Inhaltsbreite.
+ *  2. Rundungen kommen aus den Theme-Einstellungen (Knöpfe und Eingaben 10 px,
+ *     Karten und Bilder 14 px). Hier steht nur, was die Einstellungen nicht
+ *     erreichen.
+ *  3. "Weiter" ist eine Reihe ruhiger Kacheln statt einer schmalen Liste.
  */
 
-/* ---------- 1. Rhythmus und Trennung (Startseite) ---------- */
+/* ---------- 1. Trennung (Startseite) ---------- */
 
 .template-index #MainContent > .shopify-section {
   position: relative;
 }
 
-/* Weicher Schein unter der Trennlinie */
-.template-index #MainContent > .shopify-section + .shopify-section::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 14rem;
-  background: radial-gradient(58% 100% at 50% 0%, rgba(110, 28, 40, 0.2), rgba(110, 28, 40, 0) 72%);
-  pointer-events: none;
-  z-index: 1;
-}
-
-/* Haarlinie: aussen unsichtbar, in der Mitte weinrot */
 .template-index #MainContent > .shopify-section + .shopify-section::after {
   content: '';
   position: absolute;
@@ -44,14 +28,7 @@
   width: min(calc(100% - 4.8rem), 124rem);
   height: 1px;
   transform: translateX(-50%);
-  background: linear-gradient(
-    90deg,
-    rgba(236, 226, 204, 0) 0%,
-    rgba(236, 226, 204, 0.14) 20%,
-    rgba(204, 96, 112, 0.5) 50%,
-    rgba(236, 226, 204, 0.14) 80%,
-    rgba(236, 226, 204, 0) 100%
-  );
+  background: rgba(236, 226, 204, 0.07);
   pointer-events: none;
   z-index: 1;
 }
@@ -59,100 +36,29 @@
 /* ---------- 2. Knöpfe ---------- */
 
 .button {
-  min-height: 5rem;
+  min-height: 4.8rem;
   padding: 0 3rem;
 }
 
-/* Die beiden Knöpfe im Banner stehen nebeneinander. */
+/* Die beiden Knöpfe im Banner stehen nebeneinander; der zweite liegt auf einer
+   dunklen Fläche, damit er auf dem Foto lesbar bleibt. */
 .banner__buttons {
   max-width: 62rem;
 }
 
-.button--primary,
-.button:not(.button--secondary):not(.button--tertiary) {
-  box-shadow: 0 1.2rem 3rem -1.6rem rgba(177, 61, 76, 0.7);
-}
-
-.button--secondary {
-  background: rgba(236, 226, 204, 0.04);
-}
-
 .banner .button--secondary {
-  background: rgba(10, 10, 10, 0.32);
-  -webkit-backdrop-filter: blur(10px);
-  backdrop-filter: blur(10px);
+  background: rgba(10, 10, 10, 0.3);
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .button {
-    transition: transform 0.35s var(--tungacea-ease, ease), box-shadow 0.35s ease,
-      background-color 0.45s var(--tungacea-ease, ease), color 0.45s var(--tungacea-ease, ease),
-      border-color 0.45s var(--tungacea-ease, ease), opacity 0.4s ease;
-  }
-
-  .button:not([disabled]):hover {
-    transform: translateY(-2px);
-  }
-
-  .button--primary:not([disabled]):hover,
-  .button:not(.button--secondary):not(.button--tertiary):not([disabled]):hover {
-    box-shadow: 0 1.6rem 3.6rem -1.4rem rgba(204, 96, 112, 0.8);
-  }
-}
-
-/* ---------- 3. Banner: Scroll-Hinweis ---------- */
-
-.template-index .banner .banner__media::before {
-  content: '';
-  position: absolute;
-  left: 50%;
-  bottom: 2.6rem;
-  width: 1px;
-  height: 5.6rem;
-  z-index: 2;
-  pointer-events: none;
-  background: linear-gradient(to bottom, rgba(236, 226, 204, 0), rgba(236, 226, 204, 0.8) 50%, rgba(236, 226, 204, 0));
-  background-size: 100% 200%;
-  background-position: 0 100%;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .template-index .banner .banner__media::before {
-    animation: tg-scroll-hinweis 2.6s ease-in-out infinite;
-  }
-}
-
-@keyframes tg-scroll-hinweis {
-  0% {
-    background-position: 0 100%;
-  }
-  100% {
-    background-position: 0 -100%;
-  }
-}
-
-/* ---------- 4. Zitat: grösser, mittig, mit Lichtschein ---------- */
+/* ---------- 3. Zitat ---------- */
 
 .template-index #shopify-section-brand_statement .rich-text__heading {
   max-width: 24ch;
-  font-size: clamp(3.2rem, 5.2vw, 6rem);
-  line-height: 1.18;
+  font-size: clamp(3rem, 4.6vw, 5.2rem);
+  line-height: 1.2;
 }
 
-.template-index #shopify-section-brand_statement::after {
-  content: '';
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: min(90rem, 100%);
-  height: 90%;
-  transform: translate(-50%, -50%);
-  background: radial-gradient(50% 50% at 50% 50%, rgba(110, 28, 40, 0.16), rgba(110, 28, 40, 0) 70%);
-  pointer-events: none;
-  z-index: 0;
-}
-
-/* ---------- 5. "Weiter": Kacheln statt Liste ---------- */
+/* ---------- 4. "Weiter": Kacheln ---------- */
 
 .template-index .page-info__inner {
   max-width: none;
@@ -177,7 +83,7 @@
 @media screen and (min-width: 990px) {
   .template-index .page-info__karte--links {
     grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 1.6rem;
+    gap: 1.4rem;
   }
 }
 
@@ -189,37 +95,25 @@
   flex-direction: column;
   align-items: flex-start;
   justify-content: flex-end;
-  min-height: 15rem;
+  min-height: 13rem;
   height: 100%;
-  padding: 2.2rem;
-  border: 1px solid rgba(236, 226, 204, 0.1);
-  border-radius: 2rem;
-  background: linear-gradient(160deg, rgba(236, 226, 204, 0.07), rgba(236, 226, 204, 0.015) 60%);
-  transition: border-color 0.4s ease, background-color 0.4s ease, transform 0.4s ease, box-shadow 0.4s ease;
+  padding: 2rem;
+  border: 1px solid var(--tg-rand, rgba(236, 226, 204, 0.09));
+  border-radius: 1.4rem;
+  background: rgba(236, 226, 204, 0.02);
+  transition: border-color 0.3s ease, background-color 0.3s ease;
 }
 
 .template-index .page-info__zeile--link .page-info__pfeil {
   position: absolute;
-  top: 1.8rem;
+  top: 1.6rem;
   right: 1.8rem;
-  display: grid;
-  place-items: center;
-  width: 3.6rem;
-  height: 3.6rem;
-  border: 1px solid rgba(236, 226, 204, 0.16);
-  border-radius: 50%;
-  transition: border-color 0.4s ease, background-color 0.4s ease, transform 0.4s ease;
-}
-
-.template-index .page-info__zeile--link .page-info__pfeil::after {
-  content: '\2197';
-  font-size: 1.5rem;
 }
 
 .template-index .page-info__titel {
   display: block;
   font-family: var(--font-heading-family);
-  font-size: 2.4rem;
+  font-size: 2.2rem;
   line-height: 1.15;
 }
 
@@ -230,20 +124,7 @@
 
 @media (hover: hover) {
   .template-index .page-info__zeile--link:hover {
-    border-color: rgba(204, 96, 112, 0.5);
-    background: linear-gradient(160deg, rgba(110, 28, 40, 0.34), rgba(236, 226, 204, 0.02) 70%);
-    box-shadow: 0 2rem 4rem -2.4rem rgba(177, 61, 76, 0.6);
-  }
-
-  .template-index .page-info__zeile--link:hover .page-info__pfeil {
-    border-color: rgba(204, 96, 112, 0.8);
-    background: rgba(204, 96, 112, 0.18);
-    transform: translate(2px, -2px);
-  }
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .template-index .page-info__zeile--link:hover {
-    transform: translateY(-3px);
+    border-color: rgba(236, 226, 204, 0.22);
+    background: rgba(236, 226, 204, 0.04);
   }
 }
