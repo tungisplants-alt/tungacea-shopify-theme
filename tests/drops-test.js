@@ -20,6 +20,6 @@ for (const [datei, wort] of [['locales/de.json', 'Ich schreibe dir nur, wenn ein
 }
 const raw = lies('sections/footer-group.json');
 const g = JSON.parse(raw.slice(raw.indexOf('{\n')));
-pruefe('Einstellung in der Gruppe ist an, Ueberschrift in Grossbuchstaben', g.sections.footer.settings.newsletter_enable === true && g.sections.footer.settings.newsletter_heading === 'DROP-MAIL');
+pruefe('Einstellung in der Gruppe ist aus (Drop-Mail steht nur noch im Sammlerzugang der Startseite), Ueberschrift in Grossbuchstaben', g.sections.footer.settings.newsletter_enable === false && g.sections.footer.settings.newsletter_heading === 'DROP-MAIL');
 console.log('\n' + (n - fehler) + '/' + n + ' Pruefungen bestanden, ' + fehler + ' Fehler.');
 process.exit(fehler ? 1 : 0);

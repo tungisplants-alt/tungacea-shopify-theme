@@ -35,7 +35,7 @@
       ],
       "settings": {
         "color_scheme": "scheme-1",
-        "newsletter_enable": true,
+        "newsletter_enable": false,
         "newsletter_heading": "DROP-MAIL",
         "enable_follow_on_shop": false,
         "show_social": true,

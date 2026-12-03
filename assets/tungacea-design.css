@@ -312,3 +312,104 @@
   font-size: 1.3rem;
   color: rgba(210, 198, 173, 0.88);
 }
+
+/* ---------- 7. Weitere Seiten: dieselbe Haltung wie Startseite und Etikett-Seite ----------
+   Karten sind Flächen (0,04), nicht umrandete Kästen. Rote Seitenbalken werden zu
+   einer Fläche. Linien bleiben nur dort, wo sie eine Tabelle lesbar machen
+   (Zeilen mit Name und Wert) oder etwas bedienen (Felder, Fokus). */
+
+/* Die gemeinsamen Farbstufen der Karten, nur innerhalb dieser Seiten. */
+.template-product #MainContent,
+.template-page-pflegeguide #MainContent,
+.template-page-archive #MainContent {
+  --tg-rand: transparent;
+  --tg-flaeche: rgba(236, 226, 204, 0.04);
+  --tg-band: rgba(236, 226, 204, 0.05);
+  --tg-linie: rgba(236, 226, 204, 0.05);
+}
+
+/* Sammlerstück-Seite: Karten wie auf der Etikett-Seite */
+.template-product .pg {
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+.template-product .pg--kauf {
+  overflow: visible;
+}
+
+/* Pflegeguide */
+body .care-guide__karte,
+body .care-guide__klappen,
+body .care-guide__facts {
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+body .care-guide__tafel,
+body .care-guide__themen {
+  border-top: 0;
+  border-bottom: 0;
+}
+
+body .care-guide__tafel-liste {
+  gap: 0.8rem;
+}
+
+body .care-guide__tafel-liste > li,
+body .care-guide__tafel-liste > li + li,
+body .care-guide__tafel-liste > li:nth-child(n + 4) {
+  border: 0;
+  border-radius: 14px;
+  background: rgba(236, 226, 204, 0.04);
+}
+
+@media (hover: hover) {
+  body .care-guide__tafel-liste > li:hover {
+    background: rgba(236, 226, 204, 0.07);
+  }
+}
+
+/* Hinweise mit rotem Seitenbalken werden zu einer ruhigen Fläche. */
+body .care-guide__disclaimer,
+body .plant-profile__note,
+body .specimen-passport__hint,
+body .specimen-passport__exact {
+  padding: 1.4rem 1.8rem;
+  border-left: 0;
+  border-radius: 10px;
+  background: rgba(236, 226, 204, 0.04);
+}
+
+/* Archiv */
+body .plant-card {
+  border: 0;
+  border-radius: 14px;
+  background: rgba(236, 226, 204, 0.04);
+}
+
+body .plant-profile__thumb,
+body .plant-profile__photo,
+body .specimen-passport__mother-photo img {
+  border: 0;
+}
+
+body .plant-search__field,
+body .plant-search__filter-button {
+  border-color: rgba(236, 226, 204, 0.4);
+}
+
+body .plant-search__chip {
+  border-color: rgba(236, 226, 204, 0.3);
+}
+
+/* Kollektion und Empfehlungen */
+body .collection-hero--catalogue {
+  border-bottom: 0;
+}
+
+body .related-products .product-card-wrapper {
+  border: 0;
+  border-radius: 14px;
+  background: rgba(236, 226, 204, 0.04);
+}
