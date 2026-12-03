@@ -484,3 +484,32 @@ body #shopify-pc__banner.shopify-pc__banner__dialog,
 body #shopify-pc__prefs__dialog {
   border-radius: 14px;
 }
+
+/* ---------- 9. Gerahmte Karten: der Rahmen ist rund, das Bild läuft bündig hinein ----------
+   Wo eine Karte einen Rahmen hat (Kollektion am Handy, "Ähnliche Pflanzen"), wird der
+   Rahmen mit 14 px gerundet und schneidet das Bild an. Das Bild selbst hat dann keine
+   eigene Rundung, sonst sitzt ein rundes Bild in einem eckigen Kasten. */
+body .related-products .product-card-wrapper {
+  overflow: hidden;
+}
+
+body .related-products .product-card-wrapper .card__inner,
+body .related-products .product-card-wrapper .card__media,
+body .related-products .product-card-wrapper .card__media .media,
+body .related-products .product-card-wrapper .card__media img {
+  border-radius: 0;
+}
+
+@media screen and (max-width: 749px) {
+  body .tungacea-catalogue .product-card-wrapper .card {
+    border-radius: 14px;
+    overflow: hidden;
+  }
+
+  body .tungacea-catalogue .product-card-wrapper .card__inner,
+  body .tungacea-catalogue .product-card-wrapper .card__media,
+  body .tungacea-catalogue .product-card-wrapper .card__media .media,
+  body .tungacea-catalogue .product-card-wrapper .card__media img {
+    border-radius: 0;
+  }
+}
