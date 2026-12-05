@@ -469,6 +469,13 @@ body .tungacea-footer .tungacea-footer__locform .localization-form__select,
 body .tungacea-lang .tungacea-lang__button,
 body .password-main .newsletter-form .field__input,
 body .tungacea-catalogue span.active-facets__button-inner,
+body .plant-search__field,
+body .plant-search__filter-button,
+body .plant-search__chip,
+body .plant-search__sheet-apply,
+body .catalogue-more__button,
+body .plant-archive__more-button,
+body .tungacea-footer .tungacea-footer__withdrawal--bottom,
 body #shopify-pc__banner__btn-accept,
 body #shopify-pc__banner__btn-decline,
 body #shopify-pc__banner__btn-manage-prefs,
@@ -512,4 +519,15 @@ body .related-products .product-card-wrapper .card__media img {
   body .tungacea-catalogue .product-card-wrapper .card__media img {
     border-radius: 0;
   }
+}
+
+/* Suchfeld im Archiv: das Wort "Suche" rechts wird vom runden Rahmen angeschnitten. */
+body .plant-search__field {
+  overflow: hidden;
+}
+
+/* Etikett-Seite: der Knopf ist so breit wie die Karten darüber, ohne Innenabstand der alten Karte. */
+.template-product-etikett .pg.pg--kauf > * {
+  padding-left: 0;
+  padding-right: 0;
 }
