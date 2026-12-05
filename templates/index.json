@@ -115,8 +115,8 @@
         "full_width": true,
         "archive_page": "",
         "archive_button_label": "",
-        "padding_top": 120,
-        "padding_bottom": 120
+        "padding_top": 100,
+        "padding_bottom": 100
       }
     },
     "private_archive_teaser": {
