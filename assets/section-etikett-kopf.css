@@ -125,10 +125,12 @@
   object-fit: contain;
   /* Dunklere Stellen als die Seitenfarbe werden zur Seitenfarbe: keine Kante. */
   mix-blend-mode: lighten;
-  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 8%, #000 95%, transparent 100%),
+  /* Unten läuft der Boden in einem langen, weichen Verlauf in die Seitenfarbe aus: Das Etikett
+     steht nicht auf einer Fläche, sondern gehört zum Hintergrund. */
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 8%, #000 68%, rgba(0, 0, 0, 0.78) 77%, rgba(0, 0, 0, 0.45) 86%, rgba(0, 0, 0, 0.15) 94%, transparent 100%),
     linear-gradient(to right, transparent 0, #000 7%, #000 93%, transparent 100%);
   -webkit-mask-composite: source-in;
-  mask-image: linear-gradient(to bottom, transparent 0, #000 8%, #000 95%, transparent 100%),
+  mask-image: linear-gradient(to bottom, transparent 0, #000 8%, #000 68%, rgba(0, 0, 0, 0.78) 77%, rgba(0, 0, 0, 0.45) 86%, rgba(0, 0, 0, 0.15) 94%, transparent 100%),
     linear-gradient(to right, transparent 0, #000 7%, #000 93%, transparent 100%);
   mask-composite: intersect;
 }
