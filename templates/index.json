@@ -65,7 +65,7 @@
         "title": "Aktuelle Auswahl",
         "heading_size": "h1",
         "description": "<p>Neu verfügbare Exemplare.</p>",
-        "show_description": true,
+        "show_description": false,
         "description_style": "uppercase",
         "columns_desktop": 3,
         "enable_desktop_slider": true,
