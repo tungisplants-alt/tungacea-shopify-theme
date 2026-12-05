@@ -22,7 +22,7 @@
         "heading": {
           "type": "heading",
           "settings": {
-            "heading": "Sammlerstücke",
+            "heading": "Aus meiner Sammlung",
             "heading_size": "h0"
           }
         },
@@ -64,7 +64,7 @@
         "products_to_show": 6,
         "title": "Aktuelle Auswahl",
         "heading_size": "h1",
-        "description": "<p>Eine limitierte Auswahl neu verfügbarer Exemplare.</p>",
+        "description": "<p>Neu verfügbare Exemplare.</p>",
         "show_description": true,
         "description_style": "uppercase",
         "columns_desktop": 3,
@@ -231,12 +231,12 @@
     "collector_access": {
       "type": "collector-access",
       "settings": {
-        "eyebrow": "SAMMLERZUGANG",
+        "eyebrow": "DROP-MAIL",
         "heading": "Erfahre zuerst, was als Nächstes wächst.",
         "heading_size": "h1",
         "body": "<p>Ich informiere dich frühzeitig über neue Verkaufsstarts, ausgewählte Sämlinge und Ergänzungen im Archiv.</p>",
         "email_placeholder": "E-Mail-Adresse",
-        "button_label": "ZUGANG ERHALTEN",
+        "button_label": "EINTRAGEN",
         "supporting_line": "Keine regelmäßige Werbung. Ich schreibe dir nur, wenn es wirklich etwas Neues gibt.",
         "show_rakkan": true,
         "color_scheme": "scheme-1",

@@ -1,14 +1,20 @@
 {% comment %}
-  Tungacea — Specimen Card flags (Neu / Selten / Sale).
+  Tungacea — Specimen Card flags (Neu / Sale).
 
-  Renders the small status flags shown above a specimen card title. Kept as a
+  Renders the small status flag shown above a specimen card title. Kept as a
   dedicated snippet so the shared card-product snippet stays lean and stays
   within Theme Check's Liquid complexity budget, and so the markup can be
   rendered and checked on its own.
 
   Emits nothing at all when no flag applies. Shows one flag at most: several
-  side by side read like discount stickers. Rank: Unicorn, Selten, Neu, Sale.
-  Sale is last because the struck-through price already says it.
+  side by side read like discount stickers. Rank: Neu, Sale. Sale is last
+  because the struck-through price already says it.
+
+  Selten und Unicorn gibt es als Etikett nicht mehr: Alle Anthurien stehen
+  gleichwertig nebeneinander, ein seltenes Exemplar neben einem Unicorn wird
+  so nicht indirekt herabgestuft. Tags (selten, rare, unicorn) und Metafelder
+  (custom.is_rare, custom.is_unicorn) bleiben im Shop, sie werden hier nur
+  nicht mehr angezeigt.
 
   Accepts:
   - product: {Object} Product Liquid object (required)
@@ -17,18 +23,11 @@
   - Neu    — automatic: the product was published within `settings.specimen_new_days`
              days. Can be forced with the product tag `neu` or `new`.
              Never shown on a specimen that is no longer available.
-  - Selten — set per specimen: metafield `custom.is_rare` (true), or the
-             product tag `selten` or `rare`.
-  - Unicorn — the top rarity step: metafield `custom.is_unicorn` (true), or the
-             product tag `unicorn`. It outranks Selten, which is then hidden:
-             a unicorn is rare by definition and both together read as padding.
   - Sale   — automatic: an available specimen whose compare-at price is higher
              than its price.
 {% endcomment %}
 {%- liquid
   assign flag_new = false
-  assign flag_rare = false
-  assign flag_unicorn = false
   assign flag_sale = false
   assign tagged_new = false
 
@@ -37,24 +36,7 @@
     if specimen_tag_key == 'neu' or specimen_tag_key == 'new'
       assign tagged_new = true
     endif
-    if specimen_tag_key == 'selten' or specimen_tag_key == 'rare'
-      assign flag_rare = true
-    endif
-    if specimen_tag_key == 'unicorn'
-      assign flag_unicorn = true
-    endif
   endfor
-
-  if product.metafields.custom.is_rare.value == true
-    assign flag_rare = true
-  endif
-
-  if product.metafields.custom.is_unicorn.value == true
-    assign flag_unicorn = true
-  endif
-  if flag_unicorn
-    assign flag_rare = false
-  endif
 
   if product.available and product.compare_at_price > product.price
     assign flag_sale = true
@@ -81,31 +63,17 @@
   endif
 
   comment
-    Ein Etikett pro Karte. Selten und Unicorn sagen mehr ueber die Pflanze als
-    Neu; Sale zeigt der durchgestrichene Preis ohnehin.
+    Ein Etikett pro Karte. Sale zeigt der durchgestrichene Preis ohnehin.
   endcomment
-  if flag_unicorn or flag_rare
-    assign flag_new = false
-    assign flag_sale = false
-  elsif flag_new
+  if flag_new
     assign flag_sale = false
   endif
 -%}
-{%- if flag_new or flag_unicorn or flag_rare or flag_sale -%}
+{%- if flag_new or flag_sale -%}
   <div class="specimen-card__flags" data-testid="specimen-card-flags">
     {%- if flag_new -%}
       <span class="specimen-card__flag specimen-card__flag--new" data-testid="specimen-card-flag-new">
         {{- 'products.product.specimen_flags.new' | t -}}
-      </span>
-    {%- endif -%}
-    {%- if flag_unicorn -%}
-      <span class="specimen-card__flag specimen-card__flag--unicorn" data-testid="specimen-card-flag-unicorn">
-        {{- 'products.product.specimen_flags.unicorn' | t -}}
-      </span>
-    {%- endif -%}
-    {%- if flag_rare -%}
-      <span class="specimen-card__flag specimen-card__flag--rare" data-testid="specimen-card-flag-rare">
-        {{- 'products.product.specimen_flags.rare' | t -}}
       </span>
     {%- endif -%}
     {%- if flag_sale -%}

@@ -101,7 +101,7 @@ async function kontakt(bloecke = [], sprache = 'de', nummer = '+49 179 1627287')
   {
     const a = await kopf({ thema: 'about' });
     pruefe('Ueber: genau eine h1', zaehle(a, /<h1/g), 1);
-    pruefe('Ueber: Ueberschrift ist der Satz aus den Sprachdateien', /<h1 class="page-head__heading">Was ich selbst gern sammle und wachsen sehe, teile ich bei Tungacea mit dir\.<\/h1>/.test(a), true);
+    pruefe('Ueber: Ueberschrift ist der Satz aus den Sprachdateien', /<h1 class="page-head__heading">Aus einer Monstera wurde ein Pflanzenzimmer\.<\/h1>/.test(a), true);
     pruefe('Ueber: kleine Zeile ist der Titel der Seite', /<p class="page-head__eyebrow">Über Tungacea<\/p>/.test(a), true);
     pruefe('Ueber: kein Satz darunter ohne Eintrag', /page-head__lead/.test(a), false);
     const k = await kopf({ thema: 'contact' }, 'de', 'Kontakt');
@@ -112,7 +112,7 @@ async function kontakt(bloecke = [], sprache = 'de', nummer = '+49 179 1627287')
     pruefe('Eigene Texte werden maskiert', /A &amp; B &lt;b&gt;/.test(e) && /Satz &lt;i&gt;/.test(e) && /Zeile &amp; Co/.test(e) && !/<b>|<i>/.test(e), true);
     pruefe('Eigener Satz erscheint unter der Ueberschrift', e.indexOf('page-head__lead') > e.indexOf('<h1'), true);
     const en = await kopf({ thema: 'about' }, 'en', 'About Tungacea');
-    pruefe('Englisch: Satz und kleine Zeile', /What I like to collect and watch grow, I share with you at Tungacea\./.test(en) && /page-head__eyebrow">About Tungacea</.test(en), true);
+    pruefe('Englisch: Satz und kleine Zeile', /A single Monstera turned into a plant room\./.test(en) && /page-head__eyebrow">About Tungacea</.test(en), true);
     const enK = await kopf({ thema: 'contact' }, 'en', 'Contact');
     pruefe('Englisch Kontakt: Ueberschrift', /Message me directly\./.test(enK), true);
   }
