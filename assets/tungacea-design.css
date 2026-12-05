@@ -531,3 +531,76 @@ body .plant-search__field {
   padding-left: 0;
   padding-right: 0;
 }
+
+/* ---------- 10. Karten ohne Foto: ein ruhiger Platzhalter statt Titel im schwarzen Feld ----------
+   Bisher stand der Name mitten im leeren Bildfeld, bei Karten mit Foto aber darunter. Jetzt
+   steht der Name immer unter dem Bild; ohne Foto hält ein Blatt-Symbol den Platz. Die ganze
+   Karte bleibt antippbar (der Link im Bildfeld bleibt, nur seine Schrift ist unsichtbar). */
+body .product-card-wrapper .card--standard.card--text .card__inner {
+  position: relative;
+  border-radius: 14px;
+  background-color: rgba(236, 226, 204, 0.04);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cg fill='none' stroke='%23ece2cc' stroke-opacity='.28' stroke-width='.5' stroke-linecap='round'%3E%3Cpath d='M10 19.5v-5.2a4.5 4.5 0 0 1 .9-2.7l4.8-6.3'/%3E%3Cpath d='M4.3 9.2l4.7 4.1a4.5 4.5 0 0 1 1 3.1v3.1'/%3E%3Cpath d='M18.7.9c.2 1.5.4 5.7-1 7.9-1.800 2.700-5 3-6.400 2.100-1.400-.9-2.300-3.700-.6-6.400C12.300 2.200 16.700.8 18.700.9z'/%3E%3C/g%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 28% auto;
+}
+
+body .product-card-wrapper .card--standard.card--text .card__inner .card__heading,
+body .product-card-wrapper .card--standard.card--text .card__inner .card__heading a {
+  color: transparent;
+}
+
+body .product-card-wrapper .card--standard.card--text:not(.card--horizontal) > .card__content .card__heading {
+  display: block;
+}
+
+/* ---------- 11. Kritik der Analysten: Lesbarkeit und Kaufblock ---------- */
+
+/* Karten: Stadium, Etikett und Preisrahmen etwas größer und heller. */
+body .product-card-wrapper .specimen-card__flag {
+  font-size: 1.3rem;
+  letter-spacing: 0.12em;
+}
+
+body .product-card-wrapper .specimen-card__traits {
+  font-size: 1.3rem;
+  letter-spacing: 0.1em;
+  color: rgba(210, 198, 173, 0.82);
+}
+
+/* Etikett-Seite: der Platzhalter im Namensfeld muss lesbar sein. */
+body .eb__name::placeholder {
+  color: rgba(210, 198, 173, 0.7);
+}
+
+/* Das schwebende Chat-Symbol deckt am Handy auf Produktseiten die Zeilen "Hinzufügen" ab.
+   Auf Produktseiten steht der Weg zu WhatsApp im Footer und auf der Kontaktseite. */
+@media screen and (max-width: 749px) {
+  .template-product .whatsapp-contact {
+    display: none;
+  }
+}
+
+/* Versand unter dem Knopf: eine Angabe pro Zeile statt eines Textstreifens. */
+body .kauf-vertrauen:not(.kauf-vertrauen--etikett) {
+  flex-direction: column;
+  flex-wrap: nowrap;
+  gap: 0.4rem;
+  font-size: 1.3rem;
+  color: rgba(210, 198, 173, 0.88);
+}
+
+/* Footer: Zahlungssymbole ruhig, nicht bunt. */
+body .tungacea-footer .tungacea-footer__payment .list-payment__item {
+  filter: grayscale(1);
+  opacity: 0.75;
+}
+
+/* Kontakt: "Senden" so breit wie die Felder darüber. */
+@media screen and (max-width: 749px) {
+  body .contact .contact__button,
+  body .contact .contact__button .button {
+    width: 100%;
+  }
+}
