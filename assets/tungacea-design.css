@@ -604,3 +604,25 @@ body .tungacea-footer .tungacea-footer__payment .list-payment__item {
     width: 100%;
   }
 }
+
+/* Die ganze Platzhalter-Fläche ist der Link zur Pflanze, so wie bei Karten mit Foto das Bild.
+   (Der unsichtbare Titel im Bildfeld füllt dafür die Fläche; sein Text bleibt für Vorlesegeräte.) */
+body .product-card-wrapper .card--standard.card--text .card__inner .card__content {
+  display: block;
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  padding: 0;
+}
+
+body .product-card-wrapper .card--standard.card--text .card__inner .card__information,
+body .product-card-wrapper .card--standard.card--text .card__inner .card__heading,
+body .product-card-wrapper .card--standard.card--text .card__inner .card__heading a {
+  display: block;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
