@@ -91,7 +91,7 @@
         {%- else -%}
           <picture>
             {%- unless section.settings.kompakt -%}
-              <source media="(max-width: 749px)" srcset="{{ 'etikett-foto-schmal.jpg' | asset_url }}" width="600" height="1931">
+              <source media="(max-width: 749px)" srcset="{{ 'etikett-foto-schmal.jpg' | asset_url }}" width="560" height="1931">
             {%- endunless -%}
             <img
               src="{{ foto_datei | asset_url }}"
