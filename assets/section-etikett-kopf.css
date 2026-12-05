@@ -209,7 +209,7 @@
     /* Das ganze Etikett bleibt im Bild, mit schwarzem Rand ringsum, der über den Blend-Modus
        in die Seitenfarbe übergeht. Mit "cover" wurde es am linken Rand angeschnitten. */
     object-fit: contain;
-    object-position: 50% 50%;
+    object-position: 50% 0;
   }
 
   .etikett-kopf:not(.etikett-kopf--kompakt) .etikett-kopf__bildtext {
