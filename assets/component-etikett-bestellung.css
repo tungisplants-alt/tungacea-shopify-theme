@@ -519,7 +519,7 @@
   padding: 1.2rem 0.4rem 1.1rem;
   color: var(--eb-leise);
   background: rgba(236, 226, 204, 0.04);
-  border-radius: 10px;
+  border-radius: var(--r-ctl);
   transition: color 0.18s ease, background-color 0.18s ease;
 }
 

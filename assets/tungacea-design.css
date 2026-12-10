@@ -14,6 +14,18 @@
  *  3. "Weiter" ist eine Fläche mit vier Zeilen; zweite Wege sind Textlinks.
  */
 
+/* ---------- Rundungen: eine kleine Skala für die ganze Seite ----------
+   Ruhig und gestaffelt statt weich wie bei iOS. Alles ab etwa 12 px wirkt wie eine App;
+   hier liegt nichts über 8 px. Die Theme-Einstellungen (Knöpfe, Felder, Karten, Bilder,
+   Dialoge) tragen dieselben Werte. Zum Nachstellen genügt eine Zahl hier und in den
+   Theme-Einstellungen unter "Ecken". */
+:root {
+  --r-chip: 4px;    /* Badges, Chips, Etiketten auf Karten */
+  --r-ctl: 5px;     /* Knöpfe, Eingabefelder, Auswahlen */
+  --r-photo: 6px;   /* Fotos in Karten und Galerien */
+  --r-card: 8px;    /* Karten, Flächen, Panels, Dialoge */
+}
+
 /* ---------- 1. Trennung (Startseite; auf der Etikett-Seite nur über "Gut zu wissen") ---------- */
 
 .template-index #MainContent > .shopify-section,
@@ -62,7 +74,7 @@
   max-width: 72rem;
   overflow: hidden;
   border: 0;
-  border-radius: 14px;
+  border-radius: var(--r-card);
   background: rgba(236, 226, 204, 0.04);
 }
 
@@ -246,7 +258,7 @@
 .template-product-etikett .pg.pg--wissen {
   border: 0;
   background: rgba(236, 226, 204, 0.04);
-  border-radius: 14px;
+  border-radius: var(--r-card);
   overflow: hidden;
   --pg-linie: rgba(236, 226, 204, 0.05);
 }
@@ -329,7 +341,7 @@
 
 /* Sammlerstück-Seite: Karten wie auf der Etikett-Seite */
 .template-product .pg {
-  border-radius: 14px;
+  border-radius: var(--r-card);
   overflow: hidden;
 }
 
@@ -341,7 +353,7 @@
 body .care-guide__karte,
 body .care-guide__klappen,
 body .care-guide__facts {
-  border-radius: 14px;
+  border-radius: var(--r-card);
   overflow: hidden;
 }
 
@@ -359,7 +371,7 @@ body .care-guide__tafel-liste > li,
 body .care-guide__tafel-liste > li + li,
 body .care-guide__tafel-liste > li:nth-child(n + 4) {
   border: 0;
-  border-radius: 14px;
+  border-radius: var(--r-card);
   background: rgba(236, 226, 204, 0.04);
 }
 
@@ -376,14 +388,14 @@ body .specimen-passport__hint,
 body .specimen-passport__exact {
   padding: 1.4rem 1.8rem;
   border-left: 0;
-  border-radius: 10px;
+  border-radius: var(--r-ctl);
   background: rgba(236, 226, 204, 0.04);
 }
 
 /* Archiv */
 body .plant-card {
   border: 0;
-  border-radius: 14px;
+  border-radius: var(--r-card);
   background: rgba(236, 226, 204, 0.04);
 }
 
@@ -409,7 +421,7 @@ body .collection-hero--catalogue {
 
 body .related-products .product-card-wrapper {
   border: 0;
-  border-radius: 14px;
+  border-radius: var(--r-card);
   background: rgba(236, 226, 204, 0.04);
 }
 
@@ -417,7 +429,7 @@ body .related-products .product-card-wrapper {
 body .page-info__karte,
 body .contact__karte {
   border: 0;
-  border-radius: 14px;
+  border-radius: var(--r-card);
   overflow: hidden;
   background: rgba(236, 226, 204, 0.04);
 }
@@ -482,20 +494,20 @@ body #shopify-pc__banner__btn-manage-prefs,
 body #shopify-pc__prefs__header-accept,
 body #shopify-pc__prefs__header-decline,
 body #shopify-pc__prefs__header-save {
-  border-radius: 10px;
+  border-radius: var(--r-ctl);
 }
 
 body .whatsapp-contact__panel,
 body .tungacea-lang .tungacea-lang__panel,
 body #shopify-pc__banner.shopify-pc__banner__dialog,
 body #shopify-pc__prefs__dialog {
-  border-radius: 14px;
+  border-radius: var(--r-card);
 }
 
-/* ---------- 9. Gerahmte Karten: der Rahmen ist rund, das Bild läuft bündig hinein ----------
-   Wo eine Karte einen Rahmen hat (Kollektion am Handy, "Ähnliche Pflanzen"), wird der
-   Rahmen mit 14 px gerundet und schneidet das Bild an. Das Bild selbst hat dann keine
-   eigene Rundung, sonst sitzt ein rundes Bild in einem eckigen Kasten. */
+/* ---------- 9. Gerahmte Karten: runder Rahmen und runde Fotos ----------
+   Wo eine Karte einen Rahmen hat (Kollektion am Handy, "Ähnliche Pflanzen"), ist der Rahmen
+   rund (--r-card) und das Foto darin ebenfalls (--r-photo, eine Stufe kleiner, so laufen
+   die Kurven ineinander statt gegeneinander). */
 body .related-products .product-card-wrapper {
   overflow: hidden;
 }
@@ -504,12 +516,12 @@ body .related-products .product-card-wrapper .card__inner,
 body .related-products .product-card-wrapper .card__media,
 body .related-products .product-card-wrapper .card__media .media,
 body .related-products .product-card-wrapper .card__media img {
-  border-radius: 0;
+  border-radius: var(--r-photo);
 }
 
 @media screen and (max-width: 749px) {
   body .tungacea-catalogue .product-card-wrapper .card {
-    border-radius: 14px;
+    border-radius: var(--r-card);
     overflow: hidden;
   }
 
@@ -517,7 +529,7 @@ body .related-products .product-card-wrapper .card__media img {
   body .tungacea-catalogue .product-card-wrapper .card__media,
   body .tungacea-catalogue .product-card-wrapper .card__media .media,
   body .tungacea-catalogue .product-card-wrapper .card__media img {
-    border-radius: 0;
+    border-radius: var(--r-photo);
   }
 }
 
@@ -538,7 +550,7 @@ body .plant-search__field {
    Karte bleibt antippbar (der Link im Bildfeld bleibt, nur seine Schrift ist unsichtbar). */
 body .product-card-wrapper .card--standard.card--text .card__inner {
   position: relative;
-  border-radius: 14px;
+  border-radius: var(--r-card);
   background-color: rgba(236, 226, 204, 0.04);
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cg fill='none' stroke='%23ece2cc' stroke-opacity='.28' stroke-width='.5' stroke-linecap='round'%3E%3Cpath d='M10 19.5v-5.2a4.5 4.5 0 0 1 .9-2.7l4.8-6.3'/%3E%3Cpath d='M4.3 9.2l4.7 4.1a4.5 4.5 0 0 1 1 3.1v3.1'/%3E%3Cpath d='M18.7.9c.2 1.5.4 5.7-1 7.9-1.800 2.700-5 3-6.400 2.100-1.400-.9-2.300-3.700-.6-6.400C12.300 2.200 16.700.8 18.700.9z'/%3E%3C/g%3E%3C/svg%3E");
   background-repeat: no-repeat;

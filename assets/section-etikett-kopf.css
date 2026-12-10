@@ -72,7 +72,7 @@
   margin: 3rem 0 0;
   padding: 1rem 2rem;
   background: rgba(236, 226, 204, 0.035);
-  border-radius: 14px;
+  border-radius: var(--r-card);
 }
 
 .etikett-kopf__fakt {
