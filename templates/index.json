@@ -60,11 +60,11 @@
     "current_drop": {
       "type": "featured-collection",
       "settings": {
-        "collection": "current-drop",
+        "collection": "tungs-favoriten",
         "products_to_show": 6,
-        "title": "Aktuelle Auswahl",
+        "title": "Tungs Favoriten",
         "heading_size": "h1",
-        "description": "<p>Neu verfügbare Exemplare.</p>",
+        "description": "<p>Meine persönlichen Lieblingspflanzen.</p>",
         "show_description": false,
         "description_style": "uppercase",
         "columns_desktop": 3,
