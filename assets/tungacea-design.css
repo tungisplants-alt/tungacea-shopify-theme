@@ -669,3 +669,19 @@ body.template-index .private-archive__hairline {
 body.template-index .etikett-kopf--kompakt .etikett-kopf__eyebrow::before {
   content: none;
 }
+
+/* ---------- 13. Startseite am Handy: Pflanzenetikett als "Tafel" ----------
+   Eine etwas hellere Fläche über die ganze Breite trennt das Band vom Archiv, ohne Linie.
+   Das Foto läuft unten bündig in die Fläche; sein Schwarz geht über den Blend-Modus in die
+   Flächenfarbe über. */
+@media screen and (max-width: 749px) {
+  .template-index .etikett-kopf--kompakt {
+    background: #141414;
+    padding-top: 56px !important;
+    padding-bottom: 0 !important;
+  }
+
+  .template-index .etikett-kopf--kompakt .etikett-kopf__raster {
+    gap: 2rem;
+  }
+}
