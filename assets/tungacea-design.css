@@ -26,14 +26,16 @@
   --r-card: 8px;    /* Karten, Flächen, Panels, Dialoge */
 }
 
-/* ---------- 1. Trennung (Startseite; auf der Etikett-Seite nur über "Gut zu wissen") ---------- */
+/* ---------- 1. Trennung (Startseite: nur vor der Drop-Mail; Etikett-Seite: über "Gut zu wissen") ---------- */
 
 .template-index #MainContent > .shopify-section,
 .template-product-etikett #shopify-section-wissen {
   position: relative;
 }
 
-.template-index #MainContent > .shopify-section + .shopify-section::after,
+/* Startseite: keine Trennlinien zwischen den Abschnitten, jeder Abschnitt steht für sich.
+   Es bleibt nur die Linie vor der Drop-Mail (und die Linien im Footer). */
+.template-index #MainContent > [id$="collector_access"]::after,
 .template-product-etikett #shopify-section-wissen::after {
   content: '';
   position: absolute;
@@ -650,4 +652,20 @@ body .product-card-wrapper .card--standard.card--text .card__inner .card__headin
   height: 100%;
   margin: 0;
   padding: 0;
+}
+
+/* ---------- 12. Startseite ohne Linien ----------
+   Keine Linie unter der Kopfzeile, keine Linie im Eyebrow von "Mein Archiv", kein roter Strich vor
+   "Pflanzenetikett". Linien von Text-Links (unterstrichene Wege) bleiben, sie sind Bedienung. */
+body.template-index .header-wrapper,
+body.template-index .header-wrapper--border-bottom {
+  border-bottom: 0 !important;
+}
+
+body.template-index .private-archive__hairline {
+  display: none;
+}
+
+body.template-index .etikett-kopf--kompakt .etikett-kopf__eyebrow::before {
+  content: none;
 }
